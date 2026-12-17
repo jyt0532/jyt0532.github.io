@@ -53,7 +53,7 @@ excerpt: 本文介紹Operating at Staff
 
 5.[To lead, you have to follow](/2021/08/13/to-lead-you-have-to-follow/):了解一件事情應該要怎麼發生 是個好領導者的必要條件 但更重要的是你需要結合周圍其他人的想法 並且在某些時候把領導的機會給別人 
 
-6.[Learn to never be wrong](/08/21/learn-to-never-be-wrong/): 心態從"你永遠是對的"轉換成去聆聽他人和溝通 去跟那些有不同prority和不同觀點的人合作
+6.[Learn to never be wrong](/2021/08/21/learn-to-never-be-wrong/): 心態從"你永遠是對的"轉換成去聆聽他人和溝通 去跟那些有不同prority和不同觀點的人合作
 
 7.[Create space for others](/2021/08/28/create-space-for-others/): 讓你的組成長的比你自己一人還快
 

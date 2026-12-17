@@ -32,7 +32,7 @@ excerpt: 本篇文章介紹
 限制是說 T必須要實作Comparable&lt;T或是T的任意父類&gt;(只有這樣 T的實例之間 **或是T和他的父類的實例之間** 才能互相比大小)
 
 
-以上的定義取自[Item31](/2018/12/16/use-bounded-wildcards-to-increase-api-flexibility/)
+以上的定義取自[Item31](/2018/12/23/use-bounded-wildcards-to-increase-api-flexibility/)
 
 但我相信各位看官根本有看沒有懂 這篇文章舉個實際例子 來讓你真正通透
 
