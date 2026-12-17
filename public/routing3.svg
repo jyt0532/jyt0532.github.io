@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="760" height="240" fill="#fff"/>
+<rect x="15" y="98" width="90" height="46" rx="23" fill="#eee" stroke="#bbb"/><text x="60" y="126" text-anchor="middle" font-size="14">Input</text>
+<path d="M105 121H150" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="154" y="94" width="130" height="54" rx="8" fill="#e8daef" stroke="#8e44ad" stroke-width="2"/><text x="219" y="126" text-anchor="middle" font-size="14" font-weight="700">LLM Call Router</text>
+<g stroke="#333" stroke-width="2" fill="none" stroke-dasharray="6 4">
+<path d="M284 112L380 56" marker-end="url(#a)"/><path d="M284 121H380" marker-end="url(#a)"/><path d="M284 130L380 186" marker-end="url(#a)"/>
+</g>
+<rect x="384" y="30" width="130" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="449" y="60" text-anchor="middle" font-size="14" font-weight="700">LLM Call 1</text>
+<rect x="384" y="96" width="130" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="449" y="126" text-anchor="middle" font-size="14" font-weight="700">LLM Call 2</text>
+<rect x="384" y="162" width="130" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="449" y="192" text-anchor="middle" font-size="14" font-weight="700">LLM Call 3</text>
+<g stroke="#333" stroke-width="2" fill="none"><path d="M514 56L608 112" marker-end="url(#a)"/><path d="M514 121H608" marker-end="url(#a)"/><path d="M514 186L608 130" marker-end="url(#a)"/></g>
+<rect x="612" y="98" width="100" height="46" rx="23" fill="#eee" stroke="#bbb"/><text x="662" y="126" text-anchor="middle" font-size="14">Output</text>
+<text x="380" y="18" text-anchor="middle" font-size="13" fill="#555">依 Anthropic〈Building effective agents〉的 routing 圖重畫 虛線代表「只會走其中一條」</text>
+</svg>

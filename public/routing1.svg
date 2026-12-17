@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="760" height="270" fill="#fff"/>
+<rect x="15" y="110" width="110" height="50" rx="25" fill="#eee" stroke="#bbb"/><text x="70" y="140" text-anchor="middle" font-size="15">任何一封 email</text>
+<path d="M125 135H163" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="167" y="15" width="440" height="240" rx="10" fill="#fdebd0" stroke="#d68910" stroke-width="2"/>
+<text x="387" y="44" text-anchor="middle" font-size="17" font-weight="700">一個什麼都要管的 prompt（貴的大模型）</text>
+<g font-size="14" fill="#333">
+<text x="187" y="76">如果是活動邀請：抽出日期時間、換成 PST、加 Zoom 連結……</text>
+<text x="187" y="102">如果是待辦事項：抽出要做什麼、截止日、誰交代的……</text>
+<text x="187" y="128">如果是帳單：抽出金額、到期日、檢查有沒有重複扣款……</text>
+<text x="187" y="154">如果是電子報：什麼都不要做</text>
+<text x="187" y="180">如果是客戶抱怨：判斷急不急、草擬一封回信……</text>
+<text x="187" y="206">如果是……</text>
+<text x="187" y="236" fill="#c0392b">改帳單的規則 活動的處理也跟著壞掉</text>
+</g>
+<path d="M607 135H645" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="649" y="110" width="96" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1"/><text x="697" y="140" text-anchor="middle" font-size="15">???</text>
+</svg>

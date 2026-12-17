@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 200" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="860" height="200" fill="#fff"/>
+<rect x="15" y="60" width="90" height="46" rx="23" fill="#eee" stroke="#bbb"/><text x="60" y="88" text-anchor="middle" font-size="14">Input</text>
+<path d="M105 83H140" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="144" y="56" width="120" height="54" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="204" y="88" text-anchor="middle" font-size="14" font-weight="700">LLM Call 1</text>
+<path d="M264 83H299" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polygon points="345,48 390,83 345,118 300,83" fill="#fcf3cf" stroke="#b7950b" stroke-width="2"/><text x="345" y="88" text-anchor="middle" font-size="13" font-weight="700">Gate</text>
+<path d="M390 83H425" stroke="#333" stroke-width="2" marker-end="url(#a)"/><text x="407" y="74" text-anchor="middle" font-size="11" fill="#1e8449">Pass</text>
+<path d="M345 118V150" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/><text x="355" y="140" font-size="11" fill="#c0392b">Fail</text>
+<rect x="305" y="154" width="80" height="30" rx="6" fill="#fadbd8" stroke="#c0392b"/><text x="345" y="174" text-anchor="middle" font-size="13">Exit</text>
+<rect x="429" y="56" width="120" height="54" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="489" y="88" text-anchor="middle" font-size="14" font-weight="700">LLM Call 2</text>
+<path d="M549 83H584" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="588" y="56" width="120" height="54" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="648" y="88" text-anchor="middle" font-size="14" font-weight="700">LLM Call 3</text>
+<path d="M708 83H743" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="747" y="60" width="96" height="46" rx="23" fill="#eee" stroke="#bbb"/><text x="795" y="88" text-anchor="middle" font-size="14">Output</text>
+<text x="430" y="26" text-anchor="middle" font-size="13" fill="#555">依 Anthropic〈Building effective agents〉的 prompt chaining 圖重畫</text>
+</svg>

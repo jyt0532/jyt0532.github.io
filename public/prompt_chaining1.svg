@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="760" height="250" fill="#fff"/>
+<rect x="20" y="95" width="110" height="50" rx="25" fill="#eee" stroke="#bbb"/><text x="75" y="125" text-anchor="middle" font-size="15">一封 email</text>
+<path d="M130 120H178" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="182" y="20" width="400" height="200" rx="10" fill="#fdebd0" stroke="#d68910" stroke-width="2"/>
+<text x="382" y="50" text-anchor="middle" font-size="17" font-weight="700">一個超長的 prompt（呼叫 LLM 一次）</text>
+<g font-size="14" fill="#333">
+<text x="202" y="82">1. 判斷這封信有沒有提到活動</text>
+<text x="202" y="106">2. 抽出活動名稱 日期 開始時間 長度</text>
+<text x="202" y="130">3. 時間換成 PST</text>
+<text x="202" y="154">4. 如果是會議 附上 Zoom 連結</text>
+<text x="202" y="178">5. 幫活動挑一個 emoji</text>
+<text x="202" y="202">6. 全部照這個 JSON 格式輸出……</text>
+</g>
+<path d="M582 120H630" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="634" y="95" width="110" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1"/><text x="689" y="125" text-anchor="middle" font-size="15">行事曆</text>
+</svg>

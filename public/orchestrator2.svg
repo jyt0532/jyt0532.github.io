@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="860" height="320" fill="#fff"/>
+<rect x="10" y="118" width="110" height="56" rx="8" fill="#eee" stroke="#bbb"/><text x="65" y="142" text-anchor="middle" font-size="13">上週</text><text x="65" y="160" text-anchor="middle" font-size="13">140 封 email</text>
+<path d="M120 146H143" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="147" y="104" width="140" height="84" rx="8" fill="#e8daef" stroke="#8e44ad" stroke-width="2"/><text x="217" y="130" text-anchor="middle" font-size="15" font-weight="700">Orchestrator</text><text x="217" y="152" text-anchor="middle" font-size="12">寫一份計畫：</text><text x="217" y="170" text-anchor="middle" font-size="12">哪些專案 各是哪幾封</text>
+<path d="M287 146H303" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<polygon points="347,106 391,146 347,186 303,146" fill="#fcf3cf" stroke="#b7950b" stroke-width="2"/><text x="347" y="142" text-anchor="middle" font-size="13" font-weight="700">Gate</text><text x="347" y="160" text-anchor="middle" font-size="11">檢查計畫</text>
+<path d="M347 186V232" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/><text x="357" y="214" font-size="12" fill="#c0392b">沒過</text>
+<rect x="282" y="236" width="130" height="30" rx="6" fill="#fadbd8" stroke="#c0392b"/><text x="347" y="256" text-anchor="middle" font-size="12">不派 Worker</text>
+<text x="347" y="290" text-anchor="middle" font-size="11" fill="#555">數量 ≤ 10？每封信剛好分到一次？</text>
+<g stroke="#333" stroke-width="2" fill="none"><path d="M391 140L452 48" marker-end="url(#a)"/><path d="M391 143L452 104" marker-end="url(#a)"/><path d="M391 149L452 160" marker-end="url(#a)"/><path d="M391 152L452 210" marker-end="url(#a)"/></g>
+<text x="412" y="96" font-size="12" fill="#1e8449">通過</text>
+<g font-size="13"><rect x="456" y="26" width="210" height="40" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="468" y="51">Worker：官網改版（32 封）</text>
+<rect x="456" y="84" width="210" height="40" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="468" y="109">Worker：年度預算（18 封）</text>
+<rect x="456" y="140" width="210" height="40" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="468" y="165">Worker：新客戶 A（9 封）</text>
+<rect x="456" y="190" width="210" height="40" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="468" y="215">……幾個專案就幾個 Worker</text></g>
+<g stroke="#333" stroke-width="2" fill="none"><path d="M666 46L722 130" marker-end="url(#a)"/><path d="M666 104L722 138" marker-end="url(#a)"/><path d="M666 160L722 152" marker-end="url(#a)"/><path d="M666 210L722 160" marker-end="url(#a)"/></g>
+<rect x="726" y="114" width="124" height="56" rx="8" fill="#fcf3cf" stroke="#b7950b" stroke-width="2"/><text x="788" y="140" text-anchor="middle" font-size="14" font-weight="700">Synthesizer</text><text x="788" y="160" text-anchor="middle" font-size="12">合成一份週報</text>
+<text x="600" y="276" text-anchor="middle" font-size="13" fill="#555">每個 Worker 只拿到自己那個專案的信</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="760" height="290" fill="#fff"/>
+<text x="185" y="24" text-anchor="middle" font-size="15" font-weight="700">Sectioning：不同的事 一起做</text>
+<text x="575" y="24" text-anchor="middle" font-size="15" font-weight="700">Voting：同一件事 做好幾次</text>
+<line x1="380" y1="10" x2="380" y2="280" stroke="#ddd"/>
+<rect x="20" y="40" width="330" height="40" rx="6" fill="#fadbd8" stroke="#c0392b"/><text x="34" y="65" font-size="14">LLM A：這封信是不是詐騙？</text>
+<rect x="20" y="88" width="330" height="40" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="34" y="113" font-size="14">LLM B：照 Routing 分類 處理這封信</text>
+<path d="M185 130V160" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="164" width="290" height="62" rx="8" fill="#fcf3cf" stroke="#b7950b"/><text x="185" y="190" text-anchor="middle" font-size="14" font-weight="700">程式彙整</text><text x="185" y="212" text-anchor="middle" font-size="13">A 說是詐騙 → 丟掉 B 的結果</text>
+<text x="185" y="256" text-anchor="middle" font-size="13" fill="#555">每個 LLM 只專心看一件事</text>
+<rect x="410" y="40" width="330" height="34" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="424" y="62" font-size="14">LLM 第 1 次：帳單金額 = 1280</text>
+<rect x="410" y="80" width="330" height="34" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="424" y="102" font-size="14">LLM 第 2 次：帳單金額 = 1280</text>
+<rect x="410" y="120" width="330" height="34" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="424" y="142" font-size="14">LLM 第 3 次：帳單金額 = 128</text>
+<path d="M575 156V170" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="430" y="174" width="290" height="62" rx="8" fill="#fcf3cf" stroke="#b7950b"/><text x="575" y="200" text-anchor="middle" font-size="14" font-weight="700">程式投票</text><text x="575" y="222" text-anchor="middle" font-size="13">三次一樣才採用 這次 2 比 1 → 交給人確認</text>
+<text x="575" y="256" text-anchor="middle" font-size="13" fill="#555">用多做幾次 換更有把握的答案</text>
+</svg>

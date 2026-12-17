@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="860" height="330" fill="#fff"/>
+<rect x="15" y="140" width="100" height="50" rx="25" fill="#eee" stroke="#bbb"/><text x="65" y="170" text-anchor="middle" font-size="15">email</text>
+<path d="M115 165H153" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="157" y="128" width="170" height="74" rx="8" fill="#e8daef" stroke="#8e44ad" stroke-width="2"/><text x="242" y="158" text-anchor="middle" font-size="15" font-weight="700">Router（小模型）</text><text x="242" y="182" text-anchor="middle" font-size="13">這是哪一種信？</text>
+<g stroke="#333" stroke-width="2" fill="none">
+<path d="M327 150L428 48" marker-end="url(#a)"/><path d="M327 158L428 118" marker-end="url(#a)"/><path d="M327 172L428 188" marker-end="url(#a)"/><path d="M327 182L428 262" marker-end="url(#a)"/>
+</g>
+<g font-size="12" fill="#555"><text x="360" y="86">event</text><text x="366" y="130">todo</text><text x="366" y="192">bill</text><text x="350" y="240">other</text></g>
+<rect x="432" y="22" width="410" height="52" rx="8" fill="#d6eaf8" stroke="#2e86c1"/><text x="447" y="44" font-size="14" font-weight="700">活動流程</text><text x="447" y="64" font-size="13">上一篇的 Prompt Chaining：抽活動 → Gate → emoji → 行事曆</text>
+<rect x="432" y="92" width="410" height="52" rx="8" fill="#d6eaf8" stroke="#2e86c1"/><text x="447" y="114" font-size="14" font-weight="700">待辦流程</text><text x="447" y="134" font-size="13">只管待辦的 prompt → 加進待辦清單</text>
+<rect x="432" y="162" width="410" height="52" rx="8" fill="#d6eaf8" stroke="#2e86c1"/><text x="447" y="184" font-size="14" font-weight="700">帳單流程</text><text x="447" y="204" font-size="13">只管帳單的 prompt（錢的事 用大模型）→ 記帳</text>
+<rect x="432" y="236" width="410" height="52" rx="8" fill="#eee" stroke="#999"/><text x="447" y="258" font-size="14" font-weight="700">都不是</text><text x="447" y="278" font-size="13">什麼都不做（或交給人看）</text>
+<text x="430" y="318" text-anchor="middle" font-size="13" fill="#555">Router 只負責分類 每一條路只負責一種信</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<rect width="760" height="250" fill="#fff"/>
+<text x="20" y="30" font-size="15" font-weight="700">排隊做：先檢查 再處理</text>
+<rect x="20" y="44" width="260" height="38" rx="6" fill="#fadbd8" stroke="#c0392b"/><text x="150" y="68" text-anchor="middle" font-size="14">檢查是不是詐騙信（3 秒）</text>
+<rect x="282" y="44" width="300" height="38" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="432" y="68" text-anchor="middle" font-size="14">處理這封信（4 秒）</text>
+<text x="600" y="68" font-size="14" fill="#c0392b">總共 7 秒</text>
+<text x="20" y="130" font-size="15" font-weight="700">同時做：兩件事一起開始</text>
+<rect x="20" y="144" width="260" height="38" rx="6" fill="#fadbd8" stroke="#c0392b"/><text x="150" y="168" text-anchor="middle" font-size="14">檢查是不是詐騙信（3 秒）</text>
+<rect x="20" y="188" width="300" height="38" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="170" y="212" text-anchor="middle" font-size="14">處理這封信（4 秒）</text>
+<text x="340" y="190" font-size="14" fill="#1e8449">總共 4 秒（等最慢的那個）</text>
+<text x="340" y="212" font-size="13" fill="#555">是詐騙的話 處理的結果直接丟掉</text>
+<line x1="20" y1="236" x2="600" y2="236" stroke="#bbb"/><text x="600" y="246" font-size="11" fill="#999" text-anchor="end">時間 →</text>
+</svg>

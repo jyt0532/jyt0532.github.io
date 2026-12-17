@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="760" height="230" fill="#fff"/>
+<rect x="15" y="92" width="90" height="46" rx="23" fill="#eee" stroke="#bbb"/><text x="60" y="120" text-anchor="middle" font-size="14">Input</text>
+<g stroke="#333" stroke-width="2" fill="none"><path d="M105 110L230 50" marker-end="url(#a)"/><path d="M105 115H230" marker-end="url(#a)"/><path d="M105 120L230 180" marker-end="url(#a)"/></g>
+<rect x="234" y="26" width="130" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="299" y="56" text-anchor="middle" font-size="14" font-weight="700">LLM Call 1</text>
+<rect x="234" y="90" width="130" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="299" y="120" text-anchor="middle" font-size="14" font-weight="700">LLM Call 2</text>
+<rect x="234" y="154" width="130" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="299" y="184" text-anchor="middle" font-size="14" font-weight="700">LLM Call 3</text>
+<g stroke="#333" stroke-width="2" fill="none"><path d="M364 50L480 108" marker-end="url(#a)"/><path d="M364 115H480" marker-end="url(#a)"/><path d="M364 180L480 122" marker-end="url(#a)"/></g>
+<rect x="484" y="88" width="130" height="54" rx="8" fill="#fcf3cf" stroke="#b7950b" stroke-width="2"/><text x="549" y="120" text-anchor="middle" font-size="14" font-weight="700">Aggregator</text>
+<path d="M614 115H648" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="652" y="92" width="96" height="46" rx="23" fill="#eee" stroke="#bbb"/><text x="700" y="120" text-anchor="middle" font-size="14">Output</text>
+<text x="380" y="18" text-anchor="middle" font-size="13" fill="#555">依 Anthropic〈Building effective agents〉的 parallelization 圖重畫 實線代表「每一條都會走」</text>
+</svg>

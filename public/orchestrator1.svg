@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<rect width="760" height="230" fill="#fff"/>
+<text x="185" y="26" text-anchor="middle" font-size="15" font-weight="700">這週：2 個專案</text>
+<text x="575" y="26" text-anchor="middle" font-size="15" font-weight="700">下週：5 個專案</text>
+<line x1="380" y1="10" x2="380" y2="220" stroke="#ddd"/>
+<rect x="60" y="50" width="250" height="38" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="185" y="74" text-anchor="middle" font-size="14">官網改版</text>
+<rect x="60" y="96" width="250" height="38" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="185" y="120" text-anchor="middle" font-size="14">年度預算</text>
+<g font-size="14"><rect x="450" y="44" width="250" height="30" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="575" y="64" text-anchor="middle">官網改版</text>
+<rect x="450" y="80" width="250" height="30" rx="6" fill="#d6eaf8" stroke="#2e86c1"/><text x="575" y="100" text-anchor="middle">年度預算</text>
+<rect x="450" y="116" width="250" height="30" rx="6" fill="#fdebd0" stroke="#d68910"/><text x="575" y="136" text-anchor="middle">新客戶 A 簽約（新的）</text>
+<rect x="450" y="152" width="250" height="30" rx="6" fill="#fdebd0" stroke="#d68910"/><text x="575" y="172" text-anchor="middle">伺服器搬家（新的）</text>
+<rect x="450" y="188" width="250" height="30" rx="6" fill="#fdebd0" stroke="#d68910"/><text x="575" y="208" text-anchor="middle">尾牙（新的）</text></g>
+<text x="185" y="175" text-anchor="middle" font-size="13" fill="#555">分幾條 寫程式的時候根本不知道</text>
+<text x="185" y="197" text-anchor="middle" font-size="13" fill="#c0392b">寫死成 2 條 下週就不夠用</text>
+</svg>

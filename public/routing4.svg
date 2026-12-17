@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="760" height="200" fill="#fff"/>
+<rect x="15" y="76" width="110" height="46" rx="23" fill="#eee" stroke="#bbb"/><text x="70" y="104" text-anchor="middle" font-size="14">一題數學題</text>
+<path d="M125 99H168" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="172" y="70" width="150" height="58" rx="8" fill="#e8daef" stroke="#8e44ad" stroke-width="2"/><text x="247" y="96" text-anchor="middle" font-size="14" font-weight="700">Router</text><text x="247" y="116" text-anchor="middle" font-size="12">這題難不難？</text>
+<path d="M322 88L420 44" stroke="#333" stroke-width="2" marker-end="url(#a)"/><path d="M322 110L420 156" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="360" y="56" font-size="12" fill="#1e8449">簡單</text><text x="360" y="152" font-size="12" fill="#c0392b">很難</text>
+<rect x="424" y="18" width="320" height="52" rx="8" fill="#e8f8f5" stroke="#17a589"/><text x="440" y="40" font-size="14" font-weight="700">小模型（例如 3B）</text><text x="440" y="60" font-size="13">便宜 快 大部分的題目都在這裡</text>
+<rect x="424" y="130" width="320" height="52" rx="8" fill="#fadbd8" stroke="#c0392b"/><text x="440" y="152" font-size="14" font-weight="700">最強的大模型</text><text x="440" y="172" font-size="13">貴 慢 只有真的難的題目才送過來</text>
+</svg>

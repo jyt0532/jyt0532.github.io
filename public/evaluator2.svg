@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="760" height="220" fill="#fff"/>
+<rect x="15" y="82" width="90" height="46" rx="23" fill="#eee" stroke="#bbb"/><text x="60" y="110" text-anchor="middle" font-size="14">In</text>
+<path d="M105 105H160" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="164" y="74" width="170" height="62" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="249" y="110" text-anchor="middle" font-size="14" font-weight="700">LLM Call Generator</text>
+<path d="M334 92H430" stroke="#333" stroke-width="2" marker-end="url(#a)"/><text x="382" y="82" text-anchor="middle" font-size="12">Solution</text>
+<rect x="434" y="74" width="170" height="62" rx="8" fill="#fdebd0" stroke="#d68910" stroke-width="2"/><text x="519" y="110" text-anchor="middle" font-size="14" font-weight="700">LLM Call Evaluator</text>
+<path d="M434 122H338" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/><text x="386" y="142" text-anchor="middle" font-size="12" fill="#c0392b">Rejected + Feedback</text>
+<path d="M604 105H655" stroke="#1e8449" stroke-width="2" marker-end="url(#a)"/><text x="629" y="96" text-anchor="middle" font-size="12" fill="#1e8449">Accepted</text>
+<rect x="659" y="82" width="86" height="46" rx="23" fill="#eee" stroke="#bbb"/><text x="702" y="110" text-anchor="middle" font-size="14">Out</text>
+<text x="380" y="30" text-anchor="middle" font-size="13" fill="#555">依 Anthropic〈Building effective agents〉的 evaluator-optimizer 圖重畫</text>
+<text x="380" y="190" text-anchor="middle" font-size="13" fill="#555">原圖沒畫出來的 程式一定要加：最多繞幾圈</text>
+</svg>

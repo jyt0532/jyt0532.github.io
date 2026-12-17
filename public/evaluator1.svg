@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="860" height="300" fill="#fff"/>
+<rect x="10" y="102" width="110" height="56" rx="8" fill="#eee" stroke="#bbb"/><text x="65" y="126" text-anchor="middle" font-size="13">客戶的</text><text x="65" y="144" text-anchor="middle" font-size="13">抱怨信</text>
+<path d="M120 130H163" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="167" y="96" width="170" height="68" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="252" y="124" text-anchor="middle" font-size="15" font-weight="700">Generator</text><text x="252" y="146" text-anchor="middle" font-size="12">寫一封回信</text>
+<path d="M337 116H470" stroke="#333" stroke-width="2" marker-end="url(#a)"/><text x="403" y="106" text-anchor="middle" font-size="12">草稿</text>
+<rect x="474" y="88" width="200" height="84" rx="8" fill="#fdebd0" stroke="#d68910" stroke-width="2"/><text x="574" y="114" text-anchor="middle" font-size="15" font-weight="700">Evaluator</text><text x="574" y="136" text-anchor="middle" font-size="12">照評分標準一條一條檢查</text><text x="574" y="154" text-anchor="middle" font-size="12">PASS 或 FAIL ＋ 具體回饋</text>
+<path d="M574 172V220H252V168" stroke="#c0392b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="413" y="212" text-anchor="middle" font-size="12" fill="#c0392b">FAIL：「第 2 條沒過 你承諾了全額退款 政策不允許」</text>
+<path d="M674 130H730" stroke="#1e8449" stroke-width="2" marker-end="url(#a)"/><text x="702" y="120" text-anchor="middle" font-size="12" fill="#1e8449">PASS</text>
+<rect x="734" y="104" width="116" height="52" rx="8" fill="#e8f8f5" stroke="#17a589"/><text x="792" y="135" text-anchor="middle" font-size="14">寄給老闆確認</text>
+<text x="430" y="262" text-anchor="middle" font-size="13" fill="#555">最多繞 3 圈 還沒過 就把最後一版和回饋一起交給人</text>
+<text x="430" y="40" text-anchor="middle" font-size="13" fill="#555">評分標準：1.有道歉 2.不承諾政策以外的補償 3.講清楚下一步（200 字以內由程式檢查）</text>
+</svg>
