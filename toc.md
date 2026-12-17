@@ -11,6 +11,8 @@ title: Table of Contents
 
 [Design Pattern](/toc/design_pattern/)
 
+[Agent Design Pattern](/toc/agent_design_pattern/)
+
 [Effective java](/toc/effective_java)
 
 [Designing Data-Intensive Applications](/toc/designing_data_intensive-application)
