@@ -8,7 +8,7 @@ author: jyt0532
 date: 2026-12-16 10:00:00 -0800
 ---
 
-以下文章是Stanford CS329Z(Engineering AI Agents)第六堂課 還有Anthropic的[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)的筆記
+{% include agent_design_pattern.html %}
 
 ### 前言
 
