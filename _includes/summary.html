@@ -1,0 +1,5 @@
+{% comment %}
+  Outputs a one-line summary of include.post: its front matter description if set,
+  otherwise the first paragraph of 20+ characters that is not a series intro, source note,
+  series navigation line, or the copyright notice. Falls back to site.description.
+{% endcomment %}{% if include.post.description %}{{ include.post.description | strip_html | normalize_whitespace | truncate: 120 }}{% else %}{% assign skip_words = "這篇|本篇|以下文章是|這是Designing|千呼萬喚|盜版爬蟲|請支持原創|圖片以及程式碼|圖片或代碼|在再版裡面|最近看到大神|本章節可以搭配|筆者註|條列式紀錄|本系列的目的|本文的目的|本文是照著|一致性和共識Part|流處理Part|事務Part" | split: "|" %}{% assign paras = include.post.content | split: '<p>' %}{% assign found = false %}{% for para in paras offset: 1 %}{% assign t = para | split: '</p>' | first | strip_html | normalize_whitespace | strip %}{% if t.size < 20 %}{% continue %}{% endif %}{% assign skipped = false %}{% for w in skip_words %}{% if t contains w %}{% assign skipped = true %}{% break %}{% endif %}{% endfor %}{% if skipped %}{% continue %}{% endif %}{{ t | truncate: 120 }}{% assign found = true %}{% break %}{% endfor %}{% unless found %}{{ site.description }}{% endunless %}{% endif %}

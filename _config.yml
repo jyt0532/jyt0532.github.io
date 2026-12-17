@@ -24,10 +24,26 @@ plugins_dir:
         - jekyll-paginate
         - jekyll-gist
 
-gems: [jekyll-paginate,jekyll-gist,jekyll-twitter-plugin]
+gems: [jekyll-paginate,jekyll-gist,jekyll-twitter-plugin,jekyll-sitemap]
 
-plugins: [jekyll-paginate,jekyll-gist,jekyll-twitter-plugin]
+plugins: [jekyll-paginate,jekyll-gist,jekyll-twitter-plugin,jekyll-sitemap]
 
 github:
   repo:           https://github.com/jyt0532
 
+# Keep side projects and utility pages out of sitemap.xml
+defaults:
+  - scope: { path: "japanese-vocab" }
+    values: { sitemap: false }
+  - scope: { path: "song-demo" }
+    values: { sitemap: false }
+  - scope: { path: "brave_heart" }
+    values: { sitemap: false }
+  - scope: { path: "poker" }
+    values: { sitemap: false }
+  - scope: { path: "todo.html" }
+    values: { sitemap: false }
+  - scope: { path: "youtube_repeater.md" }
+    values: { sitemap: false }
+  - scope: { path: "search.json" }
+    values: { sitemap: false }

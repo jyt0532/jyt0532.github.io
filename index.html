@@ -11,11 +11,8 @@ title: Home
         </a>
     </h1>
     <span class="post-date">{{ post.date | date: '%B %d, %Y' }}</span>
-    {% if post.subtitle %}
-    <p class="post-subtitle">
-    {{ post.subtitle }}
-    </p>
-    {% endif %}
+    {% capture summary %}{% include summary.html post=post %}{% endcapture %}
+    <p class="post-subtitle">{{ summary | strip }}</p>
     <!--{{ post.content }}-->
   </div>
   {% endfor %}

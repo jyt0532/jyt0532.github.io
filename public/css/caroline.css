@@ -63,3 +63,40 @@ div.tag {
 .post-title {
 	clear: both;
 }
+/* ----- Mobile: compact header so posts show on the first screen ----- */
+@media (max-width: 47.99em) {
+	.sidebar {
+		padding: 1rem 1rem .75rem;
+	}
+	.sidebar-about h1 {
+		font-size: 2rem;
+		margin-bottom: 0;
+	}
+	.sidebar-about .lead {
+		font-size: .9rem;
+		margin: .25rem 0 .5rem;
+	}
+	.sidebar-nav-item {
+		display: inline-block;
+		margin: 0 .35rem;
+		line-height: 1.8;
+	}
+	#social-links {
+		display: block !important;
+		padding-top: 6px;
+	}
+	#social-links a {
+		float: none;
+		display: inline-block;
+		width: 30px;
+		height: 30px;
+		line-height: 30px;
+		font-size: 14px;
+	}
+	#copy-right {
+		display: none;
+	}
+	.content {
+		padding-top: 2rem;
+	}
+}
