@@ -39,7 +39,11 @@ title: Search
   if (q0) input.value = q0;
   count.textContent = '載入中…';
   fetch('/search.json').then(function (r) { return r.json(); }).then(function (data) {
-    posts = data;
+    var t = document.createElement('textarea');
+    function decode(s) { t.innerHTML = s; return t.value; }
+    posts = data.map(function (p) {
+      return { title: decode(p.title), url: p.url, date: p.date, content: decode(p.content) };
+    });
     render();
   }).catch(function () {
     count.textContent = '搜尋資料載入失敗 請重新整理頁面';
