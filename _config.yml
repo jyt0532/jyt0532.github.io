@@ -31,8 +31,3 @@ plugins: [jekyll-paginate,jekyll-gist,jekyll-twitter-plugin]
 github:
   repo:           https://github.com/jyt0532
 
-algolia:
-  application_id: CBY2UML8Z2
-  index_name: jyt0532_0408
-  search_only_api_key: 25d005f70113356fcdb073aa11edc31b
-

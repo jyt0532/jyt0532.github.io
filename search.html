@@ -1,0 +1,57 @@
+---
+layout: page
+title: Search
+---
+
+<input id="search-input" type="search" placeholder="搜尋文章…" autocomplete="off">
+<p id="search-count"></p>
+<div id="search-results"></div>
+<script>
+(function () {
+  var posts = [];
+  var input = document.getElementById('search-input');
+  var out = document.getElementById('search-results');
+  var count = document.getElementById('search-count');
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function mark(s, q) {
+    var lo = s.toLowerCase(), i = 0, r = '', j;
+    while ((j = lo.indexOf(q, i)) !== -1) { r += esc(s.slice(i, j)) + '<mark>' + esc(s.slice(j, j + q.length)) + '</mark>'; i = j + q.length; }
+    return r + esc(s.slice(i));
+  }
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    if (!q) {
+      count.textContent = '共 ' + posts.length + ' 篇文章';
+      out.innerHTML = posts.map(function (p) { return '<div class="post-item"><h2><a class="post-link" href="' + p.url + '">' + esc(p.title) + '</a></h2><span class="post-date">' + p.date + '</span></div>'; }).join('');
+      return;
+    }
+    var hits = posts.filter(function (p) { return p.title.toLowerCase().indexOf(q) !== -1 || p.content.toLowerCase().indexOf(q) !== -1; });
+    hits.sort(function (a, b) { return (b.title.toLowerCase().indexOf(q) !== -1) - (a.title.toLowerCase().indexOf(q) !== -1); });
+    count.textContent = '「' + input.value.trim() + '」找到 ' + hits.length + ' 篇';
+    out.innerHTML = hits.map(function (p) {
+      var i = p.content.toLowerCase().indexOf(q), snip = '';
+      if (i !== -1) { var s = Math.max(0, i - 40); snip = (s > 0 ? '…' : '') + mark(p.content.slice(s, i + q.length + 60), q) + '…'; }
+      return '<div class="post-item"><h2><a class="post-link" href="' + p.url + '">' + mark(p.title, q) + '</a></h2><span class="post-date">' + p.date + '</span><div class="post-snippet">' + snip + '</div></div>';
+    }).join('');
+  }
+  input.addEventListener('input', render);
+  var q0 = new URLSearchParams(location.search).get('q');
+  if (q0) input.value = q0;
+  count.textContent = '載入中…';
+  fetch('/search.json').then(function (r) { return r.json(); }).then(function (data) {
+    posts = data;
+    render();
+  }).catch(function () {
+    count.textContent = '搜尋資料載入失敗 請重新整理頁面';
+  });
+})();
+</script>
+<style>
+#search-input { width: 100%; font-size: 18px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+#search-count { color: #777; margin: 10px 0 20px; }
+.post-item { margin-bottom: 28px; }
+.post-item h2 { margin-bottom: 4px; }
+.post-date { display: block; margin-top: 6px; color: #9a9a9a; font-size: 14px; }
+.post-snippet { margin-top: 6px; color: #444; }
+.post-item mark { background: #fff2a8; padding: 0 1px; }
+</style>
