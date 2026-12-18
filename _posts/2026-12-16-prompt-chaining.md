@@ -16,7 +16,7 @@ date: 2026-12-16 10:00:00 -0800
 
 現在寫agent 也有一套自己的Design Pattern
 
-講者在課堂開頭引用了Martin Fowler的一句話
+Martin Fowler講過一句話
 
 **模式都是半成品 你一定要自己把它做完 改成適合你的環境**
 
@@ -111,7 +111,7 @@ calendar.add_event(details, emoji)
 
 又連用三行粗體字了 但這三行真的就是全部
 
-講者給它的一句話評語是
+用一句話總結它就是
 
 > 用延遲換準確度
 
