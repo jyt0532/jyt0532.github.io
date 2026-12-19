@@ -11,7 +11,7 @@ excerpt: 本篇文章介紹agent的歷史 架構 以及這門課接下來會深�
 
 這是Stanford CS329Z(Engineering AI Agents)的第一堂課: Agentic System導論
 
-本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf)重畫的 課程影片在[這裡](https://youtu.be/DGI4vucR71w) 參考文獻包含[這個GitHub](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/01-introduction-to-agentic-systems.md)
+本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf)重畫的 課程影片在[這裡](https://youtu.be/DGI4vucR71w) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/01-introduction-to-agentic-systems.md)
 
 ### 前言
 
