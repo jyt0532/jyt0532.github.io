@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif" viewBox="0 0 800 412"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#15191d"/></marker></defs><rect width="800" height="412" fill="#fff"/>
+<text x="400" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#15191d">Agents: Key Components（投影片第 30 頁）</text>
+<g fill="#15191d" font-size="15">
+<rect x="20" y="56" width="232" height="62" rx="10" fill="#a5d9f3"/><text x="136" y="93" text-anchor="middle" font-weight="700">Planning &amp; Reasoning</text>
+<rect x="272" y="56" width="248" height="62" rx="10" fill="#c6e2a2"/><text x="396" y="93" text-anchor="middle" font-weight="700">Memory</text>
+<path d="M136 120 V 152" stroke="#15191d" stroke-width="1.6" marker-end="url(#a)"/><path d="M396 120 V 152" stroke="#15191d" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="154" width="500" height="62" rx="10" fill="#f5e3d8"/><text x="270" y="191" text-anchor="middle" font-weight="700">LLM Core</text>
+<path d="M270 218 V 248" stroke="#15191d" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="250" width="500" height="62" rx="10" fill="#cde5f2"/><text x="270" y="276" text-anchor="middle" font-weight="700">Tools</text><text x="270" y="300" text-anchor="middle" font-size="13" font-style="italic">Retrieval, Calculator, Code, Search, File Operations…</text>
+<path d="M270 314 V 344" stroke="#15191d" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="346" width="500" height="44" rx="10" fill="#d4c3e1"/><text x="270" y="374" text-anchor="middle"><tspan font-weight="700" font-size="16">Agent actions: </tspan><tspan font-size="13" font-style="italic">tool call, interaction, response to users</tspan></text>
+<text x="580" y="168" text-anchor="middle" font-size="18">observe</text><path d="M624 185 H 532" stroke="#15191d" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="580" y="354" text-anchor="middle" font-size="18">act</text><path d="M530 370 H 622" stroke="#15191d" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="632" y="56" width="152" height="334" rx="26" fill="#f4e1e2"/>
+<text x="708" y="124" text-anchor="middle" font-weight="700" font-size="16">Environment</text><text x="708" y="146" text-anchor="middle" font-weight="700" font-size="16">(external world)</text>
+<g font-size="13" font-style="italic" text-anchor="middle"><text x="708" y="190">Desktop OS,</text><text x="708" y="214">Web browser,</text><text x="708" y="238">Mobile apps,</text><text x="708" y="262">Games,</text><text x="708" y="286">Databases,</text><text x="708" y="310">etc</text></g>
+</g></svg>

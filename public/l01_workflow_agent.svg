@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif" viewBox="0 0 860 330"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs><rect width="860" height="330" fill="#fff"/>
+<text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700">Workflow vs Agent：下一步是誰決定的?</text>
+<rect x="20" y="50" width="400" height="260" rx="12" fill="#fdfefe" stroke="#999"/>
+<text x="220" y="78" text-anchor="middle" font-size="15" font-weight="700">Workflow：程式決定</text>
+<text x="220" y="100" text-anchor="middle" font-size="12" fill="#555">例：Agentless 修 GitHub issue</text>
+<rect x="40" y="130" width="100" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1"/><text x="90" y="160" text-anchor="middle" font-size="13">找檔案</text>
+<rect x="170" y="130" width="100" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1"/><text x="220" y="160" text-anchor="middle" font-size="13">寫 patch</text>
+<rect x="300" y="130" width="100" height="50" rx="8" fill="#d6eaf8" stroke="#2e86c1"/><text x="350" y="160" text-anchor="middle" font-size="13">跑測試</text>
+<line x1="140" y1="155" x2="168" y2="155" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="270" y1="155" x2="298" y2="155" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="220" y="215" text-anchor="middle" font-size="13">每一格裡面用 LLM</text>
+<text x="220" y="237" text-anchor="middle" font-size="13">但 <tspan font-weight="700">順序是寫死在程式裡的</tspan></text>
+<text x="220" y="280" text-anchor="middle" font-size="12" fill="#555">可預測 好測試 但遇到沒想到的情況就卡住</text>
+<rect x="440" y="50" width="400" height="260" rx="12" fill="#fdfefe" stroke="#999"/>
+<text x="640" y="78" text-anchor="middle" font-size="15" font-weight="700">Agent：LLM 決定</text>
+<text x="640" y="100" text-anchor="middle" font-size="12" fill="#555">例：SWE-agent</text>
+<circle cx="640" cy="170" r="42" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/><text x="640" y="166" text-anchor="middle" font-size="13" font-weight="700">LLM</text><text x="640" y="184" text-anchor="middle" font-size="11">下一步做什麼?</text>
+<rect x="470" y="122" width="76" height="30" rx="6" fill="#e8daef"/><text x="508" y="142" text-anchor="middle" font-size="12">開檔案</text>
+<rect x="734" y="122" width="76" height="30" rx="6" fill="#e8daef"/><text x="772" y="142" text-anchor="middle" font-size="12">跑指令</text>
+<rect x="470" y="190" width="76" height="30" rx="6" fill="#e8daef"/><text x="508" y="210" text-anchor="middle" font-size="12">改 code</text>
+<rect x="734" y="190" width="76" height="30" rx="6" fill="#e8daef"/><text x="772" y="210" text-anchor="middle" font-size="12">結束</text>
+<line x1="600" y1="158" x2="548" y2="140" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="680" y1="158" x2="732" y2="140" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="600" y1="182" x2="548" y2="202" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="680" y1="182" x2="732" y2="202" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="640" y="245" text-anchor="middle" font-size="13">看完結果 <tspan font-weight="700">LLM 自己挑下一步</tspan></text>
+<text x="640" y="280" text-anchor="middle" font-size="12" fill="#555">有彈性 但把更多責任交給模型</text>
+</svg>

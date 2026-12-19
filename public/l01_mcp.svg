@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif" viewBox="0 0 860 320"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs><rect width="860" height="320" fill="#fff"/>
+<text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700">MCP 解決的是 N × M 問題</text>
+<text x="215" y="62" text-anchor="middle" font-size="15" font-weight="700">沒有 MCP：每一對都要接一次</text>
+<text x="645" y="62" text-anchor="middle" font-size="15" font-weight="700">有 MCP：大家都接標準插座</text>
+<g font-size="12" text-anchor="middle">
+<rect x="40" y="90" width="90" height="30" rx="6" fill="#fdebd0"/><text x="85" y="110">Claude Code</text>
+<rect x="40" y="150" width="90" height="30" rx="6" fill="#fdebd0"/><text x="85" y="170">Cursor</text>
+<rect x="40" y="210" width="90" height="30" rx="6" fill="#fdebd0"/><text x="85" y="230">ChatGPT</text>
+<rect x="300" y="80" width="90" height="30" rx="6" fill="#e8daef"/><text x="345" y="100">Slack</text>
+<rect x="300" y="130" width="90" height="30" rx="6" fill="#e8daef"/><text x="345" y="150">GitHub</text>
+<rect x="300" y="180" width="90" height="30" rx="6" fill="#e8daef"/><text x="345" y="200">Postgres</text>
+<rect x="300" y="230" width="90" height="30" rx="6" fill="#e8daef"/><text x="345" y="250">Google Drive</text>
+</g>
+<g stroke="#c0392b" stroke-width="1.2">
+<line x1="130" y1="105" x2="300" y2="95"/><line x1="130" y1="105" x2="300" y2="145"/><line x1="130" y1="105" x2="300" y2="195"/><line x1="130" y1="105" x2="300" y2="245"/>
+<line x1="130" y1="165" x2="300" y2="95"/><line x1="130" y1="165" x2="300" y2="145"/><line x1="130" y1="165" x2="300" y2="195"/><line x1="130" y1="165" x2="300" y2="245"/>
+<line x1="130" y1="225" x2="300" y2="95"/><line x1="130" y1="225" x2="300" y2="145"/><line x1="130" y1="225" x2="300" y2="195"/><line x1="130" y1="225" x2="300" y2="245"/>
+</g>
+<text x="215" y="296" text-anchor="middle" font-size="14" fill="#c0392b" font-weight="700">3 × 4 = 12 套客製整合</text>
+<line x1="430" y1="50" x2="430" y2="300" stroke="#ddd"/>
+<g font-size="12" text-anchor="middle">
+<rect x="470" y="90" width="90" height="30" rx="6" fill="#fdebd0"/><text x="515" y="110">Claude Code</text>
+<rect x="470" y="150" width="90" height="30" rx="6" fill="#fdebd0"/><text x="515" y="170">Cursor</text>
+<rect x="470" y="210" width="90" height="30" rx="6" fill="#fdebd0"/><text x="515" y="230">ChatGPT</text>
+<rect x="610" y="120" width="60" height="90" rx="8" fill="#d6eaf8" stroke="#2e86c1" stroke-width="2"/><text x="640" y="160" font-weight="700" font-size="14">MCP</text><text x="640" y="180">標準協定</text>
+<rect x="730" y="80" width="90" height="30" rx="6" fill="#e8daef"/><text x="775" y="100">Slack</text>
+<rect x="730" y="130" width="90" height="30" rx="6" fill="#e8daef"/><text x="775" y="150">GitHub</text>
+<rect x="730" y="180" width="90" height="30" rx="6" fill="#e8daef"/><text x="775" y="200">Postgres</text>
+<rect x="730" y="230" width="90" height="30" rx="6" fill="#e8daef"/><text x="775" y="250">Google Drive</text>
+</g>
+<g stroke="#27ae60" stroke-width="1.6">
+<line x1="560" y1="105" x2="610" y2="150"/><line x1="560" y1="165" x2="610" y2="165"/><line x1="560" y1="225" x2="610" y2="180"/>
+<line x1="670" y1="140" x2="730" y2="95"/><line x1="670" y1="155" x2="730" y2="145"/><line x1="670" y1="175" x2="730" y2="195"/><line x1="670" y1="190" x2="730" y2="245"/>
+</g>
+<text x="490" y="296" font-size="12" fill="#555">client</text><text x="760" y="296" font-size="12" fill="#555">server</text>
+<text x="645" y="296" text-anchor="middle" font-size="14" fill="#27ae60" font-weight="700">3 + 4 = 7 份</text>
+</svg>

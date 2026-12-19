@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang TC','Noto Sans TC',sans-serif" viewBox="0 0 860 400"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs><rect width="860" height="400" fill="#fff"/>
+<text x="430" y="28" text-anchor="middle" font-size="16" font-weight="700">CoT vs ReAct：除了 Apple Remote 還有什麼能控制「Apple Remote 原本搭配的那個程式」?</text>
+<rect x="20" y="50" width="390" height="330" rx="12" fill="#fdfefe" stroke="#999"/>
+<text x="215" y="78" text-anchor="middle" font-size="15" font-weight="700">CoT：一次想完</text>
+<rect x="45" y="100" width="340" height="150" rx="8" fill="#fdebd0"/>
+<text x="215" y="128" text-anchor="middle" font-size="13">想：Apple Remote 原本是設計來控制 Apple TV 的</text>
+<text x="215" y="152" text-anchor="middle" font-size="13">Apple TV 可以用 iPhone iPad iPod Touch 控制</text>
+<text x="215" y="176" text-anchor="middle" font-size="13">所以答案是 iPhone iPad iPod Touch</text>
+<text x="215" y="214" text-anchor="middle" font-size="12" fill="#555">（第一步就錯了 後面越推越順）</text>
+<line x1="215" y1="252" x2="215" y2="286" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="45" y="290" width="340" height="44" rx="8" fill="#fadbd8"/>
+<text x="215" y="318" text-anchor="middle" font-size="14" font-weight="700">❌ iPhone, iPad, iPod Touch</text>
+<text x="215" y="362" text-anchor="middle" font-size="12" fill="#c0392b">很有說服力的錯誤</text>
+<rect x="450" y="50" width="390" height="330" rx="12" fill="#fdfefe" stroke="#999"/>
+<text x="645" y="78" text-anchor="middle" font-size="15" font-weight="700">ReAct：想 → 做 → 看 → 再想</text>
+<rect x="475" y="96" width="340" height="30" rx="6" fill="#fdebd0"/><text x="645" y="116" text-anchor="middle" font-size="12">想：先查 Apple Remote</text>
+<rect x="475" y="130" width="340" height="30" rx="6" fill="#e8daef"/><text x="645" y="150" text-anchor="middle" font-size="12">做：Search[Apple Remote]</text>
+<rect x="475" y="164" width="340" height="30" rx="6" fill="#d6eaf8"/><text x="645" y="184" text-anchor="middle" font-size="12">看：它原本是設計來控制 Front Row 這個程式的</text>
+<rect x="475" y="198" width="340" height="30" rx="6" fill="#fdebd0"/><text x="645" y="218" text-anchor="middle" font-size="12">想：那查 Front Row（這個字是從上一步看來的）</text>
+<rect x="475" y="232" width="340" height="30" rx="6" fill="#e8daef"/><text x="645" y="252" text-anchor="middle" font-size="12">做：Search[Front Row (software)]</text>
+<rect x="475" y="266" width="340" height="30" rx="6" fill="#d6eaf8"/><text x="645" y="286" text-anchor="middle" font-size="12">看：Front Row 可以用 Apple Remote 或鍵盤功能鍵控制</text>
+<rect x="475" y="310" width="340" height="40" rx="8" fill="#d5f5e3"/>
+<text x="645" y="336" text-anchor="middle" font-size="14" font-weight="700">✅ keyboard function keys</text>
+</svg>
