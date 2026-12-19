@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Helvetica Neue',Arial,'PingFang TC',sans-serif" viewBox="0 0 900 500">
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111"/></marker></defs>
+<rect width="900" height="500" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="17" font-weight="700">Mem0（投影片第 63 頁）</text>
+<text x="602" y="56" text-anchor="middle" font-size="12">Database</text>
+<ellipse cx="602" cy="70" rx="22" ry="7" fill="#f6c768" stroke="#c8962a"/>
+<path d="M580,70 V110 A22,7 0 0 0 624,110 V70" fill="#f0b443" stroke="#c8962a"/>
+<path d="M580,84 A22,7 0 0 0 624,84 M580,98 A22,7 0 0 0 624,98" fill="none" stroke="#fff" stroke-width="1.5"/>
+<g stroke="#111" stroke-width="1.2" fill="none">
+<path d="M300,262 V82 H574" marker-end="url(#k)"/>
+<path d="M574,94 H392 V108" marker-end="url(#k)"/>
+<path d="M602,120 V282" marker-end="url(#k)"/>
+<path d="M844,338 V82 H630" marker-end="url(#k)"/>
+<path d="M300,394 V446 H400" marker-end="url(#k)"/>
+<path d="M512,446 H602 V384" marker-end="url(#k)"/>
+<path d="M200,312 H236" marker-end="url(#k)"/>
+</g>
+<g font-size="12" font-style="italic"><text x="440" y="74" text-anchor="middle">fetch summary &amp; past messages</text><text x="736" y="74" text-anchor="middle">update memories</text><text x="612" y="200">fetch similar memories</text></g>
+<rect x="344" y="108" width="96" height="40" rx="6" fill="#3d3d3d"/><text x="392" y="125" text-anchor="middle" font-size="12" fill="#fff">Summary</text><text x="392" y="141" text-anchor="middle" font-size="12" fill="#fff">Generator</text>
+<text x="96" y="282" text-anchor="middle" font-size="12">Messages</text>
+<rect x="30" y="290" width="168" height="44" fill="#fff" stroke="#999" stroke-dasharray="4,3"/>
+<circle cx="48" cy="304" r="8" fill="#fff" stroke="#4f86ec" stroke-width="2"/><rect x="60" y="298" width="66" height="11" rx="5" fill="#6fa3ef"/><rect x="104" y="316" width="70" height="11" rx="5" fill="#8cc152"/><circle cx="186" cy="321" r="8" fill="#fff" stroke="#59a848" stroke-width="2"/>
+<text x="246" y="254" font-size="14" font-weight="700">Extraction Phase</text>
+<rect x="240" y="262" width="200" height="132" rx="22" fill="#d9d3ea" stroke="#aaa" stroke-dasharray="5,4"/>
+<rect x="252" y="272" width="96" height="22" fill="#5a4b9c"/><text x="300" y="288" text-anchor="middle" font-size="12" fill="#fff">Summary</text>
+<rect x="252" y="294" width="96" height="40" fill="#8577c2"/><text x="300" y="318" text-anchor="middle" font-size="12" fill="#fff" font-style="italic">Last m messages</text>
+<rect x="252" y="334" width="96" height="30" fill="#fff" stroke="#333"/>
+<rect x="262" y="342" width="44" height="7" rx="3" fill="#6fa3ef"/><rect x="290" y="353" width="44" height="7" rx="3" fill="#8cc152"/>
+<text x="360" y="384" font-size="12">LLM</text>
+<rect x="404" y="430" width="108" height="34" rx="6" fill="#3d3d3d"/><text x="458" y="444" text-anchor="middle" font-size="12" fill="#fff">New extracted</text><text x="458" y="458" text-anchor="middle" font-size="12" fill="#fff">memories</text>
+<text x="512" y="254" font-size="14" font-weight="700">Update Phase</text>
+<rect x="506" y="262" width="270" height="132" rx="22" fill="#dde9d4" stroke="#aaa" stroke-dasharray="5,4"/>
+<rect x="550" y="284" width="104" height="34" rx="6" fill="#3d3d3d"/><text x="602" y="298" text-anchor="middle" font-size="12" fill="#fff">Top ‘s’ similar</text><text x="602" y="312" text-anchor="middle" font-size="12" fill="#fff">memories</text>
+<line x1="602" y1="318" x2="602" y2="332" stroke="#111" stroke-width="1.2" marker-end="url(#k)"/>
+<circle cx="626" cy="356" r="24" fill="#fff" stroke="#111" stroke-width="1.5" transform="translate(-24,0)"/>
+<g stroke="#555" stroke-width="4" stroke-linecap="round"><line x1="592" y1="346" x2="612" y2="366"/><line x1="612" y1="346" x2="592" y2="366"/></g><circle cx="590" cy="344" r="4" fill="#f0b443"/><circle cx="614" cy="344" r="4" fill="#999"/>
+<text x="548" y="352" text-anchor="middle" font-size="11">Tool</text><text x="548" y="366" text-anchor="middle" font-size="11">Call</text>
+<rect x="674" y="323" width="70" height="14" rx="2" fill="#93c47d" stroke="#555"/><text x="709" y="334" text-anchor="middle" font-size="10">ADD</text>
+<rect x="674" y="340" width="70" height="14" rx="2" fill="#4f86ec" stroke="#555"/><text x="709" y="351" text-anchor="middle" font-size="10" fill="#fff">UPDATE</text>
+<rect x="674" y="357" width="70" height="14" rx="2" fill="#d63b2f" stroke="#555"/><text x="709" y="368" text-anchor="middle" font-size="10" fill="#fff">DELETE</text>
+<rect x="674" y="374" width="70" height="14" rx="2" fill="#c27ba0" stroke="#555"/><text x="709" y="385" text-anchor="middle" font-size="10">NOOP</text>
+<text x="520" y="384" font-size="12">LLM</text>
+<rect x="796" y="338" width="96" height="36" rx="6" fill="#3d3d3d"/><text x="844" y="361" text-anchor="middle" font-size="13" fill="#fff">New memories</text>
+<line x1="754" y1="356" x2="792" y2="356" stroke="#111" stroke-width="1.2" marker-end="url(#k)"/>
+<text x="844" y="420" text-anchor="middle" font-size="12" fill="#555">mem0</text>
+<g stroke="#111" stroke-width="1.2" fill="none">
+<path d="M626,356 H660 M660,330 V381"/>
+<path d="M660,330 H670" marker-end="url(#k)"/><path d="M660,347 H670" marker-end="url(#k)"/><path d="M660,364 H670" marker-end="url(#k)"/><path d="M660,381 H670" marker-end="url(#k)"/>
+<path d="M744,330 H754 V381 H744 M744,347 H754 M744,364 H754"/>
+</g>
+</svg>

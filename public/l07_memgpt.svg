@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Helvetica Neue',Arial,'PingFang TC',sans-serif" viewBox="0 0 900 470">
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#111"/></marker></defs>
+<rect width="900" height="470" fill="#fff"/>
+<text x="450" y="28" text-anchor="middle" font-size="17" font-weight="700" font-family="-apple-system,'PingFang TC',sans-serif">MemGPT（投影片第 43 頁）</text>
+<text x="450" y="60" text-anchor="middle" font-size="17" fill="#d63b2f">Key Insight: Give the LLM tools to manage its own memory</text>
+<g font-family="Times New Roman,serif">
+<text x="450" y="92" text-anchor="middle" font-size="16">LLM Finite Context Window (e.g. 8k tokens)</text>
+<path d="M20,118 q0,-10 10,-10 H440 q10,0 10,-8 q0,8 10,8 H870 q10,0 10,10" fill="none" stroke="#666" stroke-width="1.5"/>
+<text x="355" y="146" text-anchor="middle" font-size="14">Prompt Tokens</text>
+<text x="795" y="146" text-anchor="middle" font-size="14">Completion Tokens</text>
+<rect x="18" y="158" width="676" height="54" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="7,5"/>
+<rect x="26" y="165" width="210" height="40" fill="#000"/><text x="131" y="192" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">System Instructions</text>
+<rect x="244" y="165" width="190" height="40" fill="#f2a23a" stroke="#222"/><text x="339" y="192" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Working Context</text>
+<rect x="442" y="165" width="26" height="40" fill="#ee2cf0" stroke="#222"/><rect x="468" y="165" width="218" height="40" fill="#4f86ec" stroke="#222"/><text x="566" y="192" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">FIFO Queue</text>
+<line x1="694" y1="185" x2="722" y2="185" stroke="#111" stroke-width="1.5" marker-end="url(#k)"/>
+<rect x="726" y="158" width="158" height="54" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="7,5"/>
+<rect x="734" y="165" width="142" height="40" fill="#eee" stroke="#222"/><text x="805" y="192" text-anchor="middle" font-size="17" font-weight="700">Output Buffer</text>
+<g font-size="14" text-anchor="middle"><text x="131" y="236">Read-Only (static)</text><text x="131" y="256" font-weight="700">MemGPT System Prompt</text>
+<text x="339" y="236">Read-Write</text><text x="339" y="256" font-weight="700">Write via Functions</text>
+<text x="566" y="236">Read-Write</text><text x="566" y="256" font-weight="700">Write via Queue Manager</text></g>
+<path d="M339,312 v-24 h-8 l8,-12 l8,12 h-8" fill="#f2a23a" stroke="#f2a23a" stroke-width="4"/>
+<path d="M530,312 v-24 h-8 l8,-12 l8,12 h-8" fill="#ee2cf0" stroke="#ee2cf0" stroke-width="4"/>
+<path d="M578,312 v-24 h-8 l8,-12 l8,12 h-8" fill="#4f86ec" stroke="#4f86ec" stroke-width="4"/>
+<ellipse cx="131" cy="322" rx="92" ry="10" fill="#a9cf8f" stroke="#111" stroke-width="1.5"/>
+<path d="M39,322 V354 A92,10 0 0 0 223,354 V322" fill="#6aa84f" stroke="#111" stroke-width="1.5"/>
+<text x="131" y="350" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Archival Storage</text>
+<path d="M226,330 h22 v-8 l14,12 l-14,12 v-8 h-22z M262,354 h-22 v-8 l-14,12 l14,12 v-8 h22z" fill="#6aa84f"/>
+<rect x="266" y="316" width="190" height="42" rx="6" fill="#eee" stroke="#111" stroke-width="1.5"/><text x="361" y="343" text-anchor="middle" font-size="17" font-weight="700">Function Executor</text>
+<path d="M460,337 l10,-8 v16 z M496,337 l-10,-8 v16 z" fill="#111"/><line x1="468" y1="337" x2="488" y2="337" stroke="#111" stroke-width="5"/>
+<rect x="500" y="316" width="180" height="42" rx="6" fill="#eee" stroke="#111" stroke-width="1.5"/><text x="590" y="343" text-anchor="middle" font-size="17" font-weight="700">Queue Manager</text>
+<path d="M684,330 h22 v-8 l14,12 l-14,12 v-8 h-22z" fill="#4f86ec"/>
+<ellipse cx="800" cy="322" rx="80" ry="10" fill="#8fb0f2" stroke="#111" stroke-width="1.5"/>
+<path d="M720,322 V354 A80,10 0 0 0 880,354 V322" fill="#4f86ec" stroke="#111" stroke-width="1.5"/>
+<text x="800" y="350" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Recall Storage</text>
+<path d="M760,366 v16 q0,12 -12,12 H386 q-12,0 -12,-12 v-10" fill="none" stroke="#4f86ec" stroke-width="9"/>
+<path d="M374,360 l-11,14 h22z" fill="#4f86ec"/>
+<g font-size="14" text-anchor="middle" font-weight="700"><text x="131" y="390">Read via Functions</text><text x="131" y="410">Write via Functions</text>
+<text x="800" y="414">Read via Functions</text><text x="800" y="434">Write via Queue Manager</text></g>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Helvetica Neue',Arial,'PingFang TC',sans-serif" viewBox="0 0 720 470">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a982a8"/><stop offset=".55" stop-color="#c48e9c"/><stop offset="1" stop-color="#b39ac8"/></linearGradient></defs>
+<rect width="720" height="470" fill="#fff"/>
+<text x="360" y="28" text-anchor="middle" font-size="17" font-weight="700">Memory Systems: Filesystem（投影片第 26 頁）</text>
+<rect x="20" y="44" width="680" height="414" rx="18" fill="url(#g)"/>
+<rect x="54" y="72" width="612" height="358" rx="12" fill="#222"/>
+<rect x="70" y="86" width="580" height="330" rx="12" fill="none" stroke="#b9b5f0" stroke-width="2"/>
+<text x="360" y="122" text-anchor="middle" font-size="20" fill="#fff">Memory = Filesystem</text>
+<rect x="92" y="140" width="536" height="60" rx="6" fill="none" stroke="#8a3d9e" stroke-width="2.5"/>
+<text x="112" y="177" font-size="18" fill="#fff">Procedural Memory</text>
+<g stroke="#b04cc8" stroke-width="1.8" fill="none"><path d="M330,160 H372 M366,155 l6,5 l-6,5"/><path d="M330,180 H372 M366,175 l6,5 l-6,5"/></g>
+<g font-size="14" fill="#fff"><text x="378" y="165">-AGENTS.md</text><text x="378" y="185">-mcp.json</text></g>
+<rect x="92" y="212" width="536" height="116" rx="6" fill="none" stroke="#e8a07a" stroke-width="2.5"/>
+<text x="112" y="276" font-size="18" fill="#fff">Semantic Memory</text>
+<g stroke="#e8a07a" stroke-width="1.8" fill="none"><path d="M330,226 H346 M330,226 V314"/><path d="M346,226 V238 H372 M366,233 l6,5 l-6,5"/><path d="M386,246 V258 H412 M406,253 l6,5 l-6,5"/><path d="M330,280 H372 M366,275 l6,5 l-6,5"/><path d="M386,288 V300 H412 M406,295 l6,5 l-6,5"/><path d="M330,314 H412 M406,309 l6,5 l-6,5"/></g>
+<g font-size="14" fill="#fff"><text x="378" y="243">-foo/</text><text x="418" y="263">-SKILL.md</text><text x="378" y="285">-bar/</text><text x="418" y="305">-knowledge1.md</text><text x="418" y="319">-knowledge2.md</text></g>
+<rect x="92" y="340" width="536" height="66" rx="6" fill="none" stroke="#c48e9c" stroke-width="2.5"/>
+<text x="112" y="380" font-size="18" fill="#fff">Episodic Memory</text>
+<g stroke="#c48e9c" stroke-width="1.8" fill="none"><path d="M330,352 H346 M330,352 V392"/><path d="M330,372 H372 M366,367 l6,5 l-6,5"/><path d="M330,392 H372 M366,387 l6,5 l-6,5"/></g>
+<g font-size="14" fill="#fff"><text x="352" y="357">-conversations/</text><text x="378" y="377">-01_10_2025.json</text><text x="378" y="397">-02_10_2025.json</text></g>
+</svg>

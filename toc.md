@@ -13,6 +13,8 @@ title: Table of Contents
 
 [Agent Design Pattern](/toc/agent_design_pattern/)
 
+[CS 329Z: Engineering AI Agents](/toc/cs329z/)
+
 [Effective java](/toc/effective_java)
 
 [Designing Data-Intensive Applications](/toc/designing_data_intensive-application)
