@@ -6,7 +6,7 @@ subtitle: 框架, 流程, Harness, 長時間任務的可靠性
 tags: cs329z
 author: jyt0532
 date: 2026-12-19 23:00:00 -0800
-excerpt: 本篇文章整理做agent時框架幫你處理的事 以及不管用哪個框架都成立的觀念: 誰決定流程, 把prompt當程式寫, 把流程畫成圖, harness, 長時間任務的可靠性跟可觀察性
+excerpt: "本篇文章整理做agent時框架幫你處理的事 以及不管用哪個框架都成立的觀念: 誰決定流程, 把prompt當程式寫, 把流程畫成圖, harness, 長時間任務的可靠性跟可觀察性"
 ---
 
 這是Stanford CS329Z(Engineering AI Agents)的第五堂課: Frameworks & Orchestration
