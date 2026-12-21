@@ -11,7 +11,7 @@ excerpt: 本篇文章介紹RAG為什麼需要 怎麼建索引 怎麼檢索跟排
 
 這是Stanford CS329Z(Engineering AI Agents)的第三堂課: Retrieval-Augmented Generation (RAG)
 
-本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf)重畫的 課程影片在[這裡](https://youtu.be/psLc-46GqY0) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/03-rag-and-agents.md)
+本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf)重畫的 課程影片在[這裡](https://youtu.be/psLc-46GqY0) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/03-rag-and-agents.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 
 另外參考了Gary Chen的影片[從零搞懂 RAG，要搭個人或企業知識庫必學！](https://www.youtube.com/watch?v=YM-6-QhGHgI) 文中巴菲特跟喜詩糖果的例子出自這支影片
 

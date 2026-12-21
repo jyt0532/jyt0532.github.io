@@ -11,7 +11,7 @@ excerpt: 本篇文章介紹agent記憶的種類 四種記憶架構 怎麼評估�
 
 這是Stanford CS329Z(Engineering AI Agents)的第七堂課: Agent Memory Architectures
 
-本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf)重畫的 課程影片在[這裡](https://youtu.be/qh5tP6PBZ6U) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/07-agent-memory-architectures.md)
+本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf)重畫的 課程影片在[這裡](https://youtu.be/qh5tP6PBZ6U) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/07-agent-memory-architectures.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 
 ### 前言
 
