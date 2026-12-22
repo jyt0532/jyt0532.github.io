@@ -1,15 +1,18 @@
 ---
 layout: post
-title: "CS329Z - Introduction: What Are Agentic Systems?"
+title: "CS329Z 筆記 L1 - Introduction: What Are Agentic Systems? 什麼是Agentic System"
 comments: True 
 subtitle: 什麼是Agentic System
 tags: cs329z
 author: jyt0532
 date: 2026-12-18 22:00:00 -0800
 excerpt: 本篇文章介紹agent的歷史 架構 以及這門課接下來會深入的所有主題
+description: "Stanford CS329Z第一堂課筆記: agent是什麼 從早期的定義 強化學習到LLM agent的歷史 agent的架構 以及這門課後面每一堂會深入的主題"
 ---
 
 這是Stanford CS329Z(Engineering AI Agents)的第一堂課: Agentic System導論
+
+每一堂課的筆記都整理在[CS329Z 筆記目錄](/toc/cs329z/)
 
 本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf)重畫的 課程影片在[這裡](https://youtu.be/DGI4vucR71w) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/01-introduction-to-agentic-systems.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 

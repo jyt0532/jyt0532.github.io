@@ -1,15 +1,18 @@
 ---
 layout: post
-title: "CS329Z - Tool Use & Function Calling"
+title: "CS329Z 筆記 L4 - Tool Use & Function Calling: 讓LLM學會用工具"
 comments: True 
 subtitle: 讓LLM學會用工具
 tags: cs329z
 author: jyt0532
 date: 2026-12-19 22:00:00 -0800
 excerpt: 本篇文章介紹LLM為什麼需要工具 模型怎麼學會用工具 工具變多之後怎麼辦 標準化的工具介面REST, function calling, MCP 以及怎麼評估工具用得好不好
+description: "Stanford CS329Z第四堂課筆記: LLM為什麼需要工具 模型怎麼學會用工具 工具變多之後怎麼辦 三種標準介面REST, function calling, MCP 以及怎麼評估工具用得好不好"
 ---
 
 這是Stanford CS329Z(Engineering AI Agents)的第四堂課: Tool Use & Function Calling
+
+每一堂課的筆記都整理在[CS329Z 筆記目錄](/toc/cs329z/)
 
 本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf)重畫的 課程影片在[這裡](https://youtu.be/s0S38lz6O7M) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/04-tool-use.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 

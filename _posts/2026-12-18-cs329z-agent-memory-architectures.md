@@ -1,15 +1,18 @@
 ---
 layout: post
-title: "CS329Z - Agent Memory Architectures"
+title: "CS329Z 筆記 L7 - Agent Memory Architectures: Agent的記憶"
 comments: True 
 subtitle: Agent的記憶
 tags: cs329z
 author: jyt0532
 date: 2026-12-18 22:30:00 -0800
 excerpt: 本篇文章介紹agent記憶的種類 四種記憶架構 怎麼評估記憶 以及還沒解決的問題
+description: "Stanford CS329Z第七堂課筆記: agent為什麼需要記憶 記憶有哪幾種 四種記憶架構 怎麼評估記憶 以及還沒解決的問題"
 ---
 
 這是Stanford CS329Z(Engineering AI Agents)的第七堂課: Agent Memory Architectures
+
+每一堂課的筆記都整理在[CS329Z 筆記目錄](/toc/cs329z/)
 
 本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf)重畫的 課程影片在[這裡](https://youtu.be/qh5tP6PBZ6U) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/07-agent-memory-architectures.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 

@@ -1,15 +1,18 @@
 ---
 layout: post
-title: "CS329Z - Frameworks & Orchestration"
+title: "CS329Z 筆記 L5 - Frameworks & Orchestration: 框架, 流程, Harness"
 comments: True 
 subtitle: 框架, 流程, Harness, 長時間任務的可靠性
 tags: cs329z
 author: jyt0532
 date: 2026-12-19 23:00:00 -0800
 excerpt: "本篇文章整理做agent時框架幫你處理的事 以及不管用哪個框架都成立的觀念: 誰決定流程, 把prompt當程式寫, 把流程畫成圖, harness, 長時間任務的可靠性跟可觀察性"
+description: "Stanford CS329Z第五堂課筆記: 做agent時框架幫你處理什麼 誰決定流程 把prompt當程式寫 把流程畫成圖 harness 以及長時間任務的可靠性跟可觀察性"
 ---
 
 這是Stanford CS329Z(Engineering AI Agents)的第五堂課: Frameworks & Orchestration
+
+每一堂課的筆記都整理在[CS329Z 筆記目錄](/toc/cs329z/)
 
 本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf)重畫的 課程影片在[這裡](https://youtu.be/q0Q-Hy8TTps) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/05-frameworks-and-orchestration.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 

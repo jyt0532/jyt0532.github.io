@@ -1,17 +1,20 @@
 ---
 layout: post
-title: "CS329Z - Optimization"
+title: "CS329Z 筆記 L9 - Optimization: 自動改prompt跟訓練模型"
 comments: True 
 subtitle: "prompt要自己慢慢改 還是讓程式幫你改?"
 tags: cs329z
 author: jyt0532
 date: 2026-12-22 13:00:00 -0800
 excerpt: "本篇文章介紹什麼時候該做optimization, 怎麼自動改prompt(few-shot, MIPROv2, GEPA), 怎麼訓練模型(SFT, RL, on-policy distillation), 以及該選哪一種"
+description: "Stanford CS329Z第九堂課筆記: 什麼時候該做optimization 怎麼自動改prompt(MIPROv2, GEPA) 怎麼訓練模型(SFT, RL, distillation) 以及該選哪一種"
 ---
 
 <style>.post h4{font-size:1.1rem;margin:2rem 0 .8rem;padding-left:.6rem;border-left:3px solid #268bd2}.post h5{font-size:1rem;margin:1.6rem 0 .6rem;padding-left:.6rem;border-left:3px solid #ccc}</style>
 
 這是Stanford CS329Z(Engineering AI Agents)的第九堂課: Optimization
+
+每一堂課的筆記都整理在[CS329Z 筆記目錄](/toc/cs329z/)
 
 本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf)重畫的 課程影片在[這裡](https://youtu.be/e_m99aR7_3Q) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/09-optimization.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 

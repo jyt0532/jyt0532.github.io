@@ -1,17 +1,20 @@
 ---
 layout: post
-title: "CS329Z - Multi-Agent Systems"
+title: "CS329Z 筆記 L8 - Multi-Agent Systems: 什麼時候該用多個agent"
 comments: True 
 subtitle: "一個agent不夠 就多找幾個?"
 tags: cs329z
 author: jyt0532
 date: 2026-12-21 14:30:00 -0800
 excerpt: "本篇文章介紹什麼時候該用多個agent, 四種組織方式, agent之間怎麼傳話, 怎麼分工不打架, 以及多agent系統為什麼會失敗"
+description: "Stanford CS329Z第八堂課筆記: 什麼時候該用多個agent 四種組織方式 agent之間怎麼傳話 怎麼分工不打架 以及多agent系統為什麼會失敗"
 ---
 
 <style>.post h4{font-size:1.1rem;margin:2rem 0 .8rem;padding-left:.6rem;border-left:3px solid #268bd2}</style>
 
 這是Stanford CS329Z(Engineering AI Agents)的第八堂課: Multi-Agent Systems
+
+每一堂課的筆記都整理在[CS329Z 筆記目錄](/toc/cs329z/)
 
 本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf)重畫的 課程影片在[這裡](https://youtu.be/TlX_ft_PQIM) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/08-multi-agent-systems.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 

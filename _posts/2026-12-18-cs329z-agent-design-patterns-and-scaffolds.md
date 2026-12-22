@@ -1,15 +1,18 @@
 ---
 layout: post
-title: "CS329Z - Agent Design Patterns & Scaffolds"
+title: "CS329Z 筆記 L6 - Agent Design Patterns & Scaffolds: 三類Agent設計模式"
 comments: True 
 subtitle: Workflow, Reasoning, Context三類設計模式
 tags: cs329z
 author: jyt0532
 date: 2026-12-18 23:30:00 -0800
 excerpt: 本篇文章介紹workflow跟agent的差別 以及三類設計模式 workflow patterns, reasoning/acting patterns, context management patterns
+description: "Stanford CS329Z第六堂課筆記: workflow跟agent的差別 以及三類agent設計模式: 流程怎麼排 模型怎麼想怎麼做(ReAct, Reflexion) 每次給模型看什麼context"
 ---
 
 這是Stanford CS329Z(Engineering AI Agents)的第六堂課: Agent Design Patterns & Scaffolds
+
+每一堂課的筆記都整理在[CS329Z 筆記目錄](/toc/cs329z/)
 
 本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)重畫的 課程影片在[這裡](https://youtu.be/JC_pLC5EX_w) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/06-agent-design-patterns-and-scaffolds.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 

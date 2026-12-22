@@ -1,15 +1,18 @@
 ---
 layout: post
-title: "CS329Z - Retrieval-Augmented Generation (RAG)"
+title: "CS329Z 筆記 L3 - Retrieval-Augmented Generation (RAG): 先撈資料 再回答"
 comments: True 
 subtitle: 先撈資料 再回答
 tags: cs329z
 author: jyt0532
 date: 2026-12-19 21:00:00 -0800
 excerpt: 本篇文章介紹RAG為什麼需要 怎麼建索引 怎麼檢索跟排序 怎麼衡量檢索好不好 agent怎麼在迴圈裡檢索 以及RAG會在哪裡壞掉
+description: "Stanford CS329Z第三堂課筆記: RAG是什麼 為什麼需要 怎麼建索引 怎麼檢索跟排序 怎麼衡量檢索好不好 agent怎麼在迴圈裡檢索 以及RAG會在哪裡壞掉"
 ---
 
 這是Stanford CS329Z(Engineering AI Agents)的第三堂課: Retrieval-Augmented Generation (RAG)
+
+每一堂課的筆記都整理在[CS329Z 筆記目錄](/toc/cs329z/)
 
 本文的圖都是照[課程投影片](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf)重畫的 課程影片在[這裡](https://youtu.be/psLc-46GqY0) 參考文獻包含[cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/03-rag-and-agents.md)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) 部分例子經過改寫
 
