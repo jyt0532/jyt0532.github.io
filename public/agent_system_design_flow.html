@@ -66,17 +66,20 @@ svg{width:100%;height:100%;display:block;border:1px solid #eee;border-radius:8px
       </defs>
       <!-- edges -->
       <path id="e_user_gw" class="edge" d="M140,83 L173,83" marker-end="url(#ah)"/>
-      <path id="e_gw_rdb" class="edge" d="M240,111 L240,158" marker-end="url(#ah)"/>
+      <path id="e_gw_rdb" class="edge" d="M218,111 L218,158" marker-end="url(#ah)"/>
       <path id="e_gw_router" class="edge" d="M305,83 L338,83" marker-end="url(#ah)"/>
-      <path id="e_rdb_router" class="edge" d="M305,188 C330,180 345,145 368,113" marker-end="url(#ah)"/>
+      <path id="e_rdb_gw" class="edge" d="M262,158 L262,113" marker-end="url(#ah)"/>
       <path id="e_router_human" class="edge" d="M490,83 L538,83" marker-end="url(#ah)"/>
-      <path id="e_router_qa" class="edge" d="M415,111 L415,168" marker-end="url(#ah)"/>
+      <path id="e_gw_qa" class="edge" d="M305,83 L320,83 L320,190 L338,190" marker-end="url(#ah)"/>
+      <path id="e_user_crm" class="edge" d="M45,111 L45,328" marker-end="url(#ah)"/>
+      <text id="l_crm" class="elabel" x="53" y="318">自動寫回</text>
       <path id="e_qa_user" class="edge" d="M340,212 C260,280 90,272 80,113" marker-end="url(#ah)"/>
       <path id="e_router_plan" class="edge" d="M490,100 C540,150 540,280 512,318" marker-end="url(#ah)"/>
       <path id="e_plan_vdb" class="edge" d="M512,332 L558,318" marker-end="url(#ah)"/>
-      <path id="e_vdb_policy" class="edge" d="M625,352 L625,393" marker-end="url(#ah)"/>
-      <path id="e_policy_plan" class="edge" d="M588,420 C560,420 535,405 512,394" marker-end="url(#ah)"/>
-      <text id="l_policy_plan" class="elabel" x="520" y="432">符合 / 不符合</text>
+      <path id="e_vdb_plan" class="edge" d="M560,336 L516,350" marker-end="url(#ah)"/>
+      <path id="e_plan_policy" class="edge" d="M320,338 L267,338" marker-end="url(#ah)"/>
+      <path id="e_policy_plan" class="edge" d="M264,364 L318,364" marker-end="url(#ah)"/>
+      <text id="l_policy_plan" class="elabel" x="248" y="392">符合 / 不符合</text>
       <path id="e_plan_tools" class="edge" d="M380,412 L380,463" marker-end="url(#ah)"/>
       <path id="e_tools_plan" class="edge" d="M455,463 L455,414" marker-end="url(#ah)"/>
       <path id="e_plan_qa" class="edge" d="M470,290 L470,228" marker-end="url(#ah)"/>
@@ -94,15 +97,16 @@ svg{width:100%;height:100%;display:block;border:1px solid #eee;border-radius:8px
         <g id="n_pwis"><rect x="334" y="376" width="164" height="24" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="416" y="393" text-anchor="middle" class="sub">查包裹 planner</text></g>
       </g>
       <g id="n_vdb" class="node"><path class="shape" d="M560,288 a65,9 0 0 1 130,0 v56 a65,9 0 0 1 -130,0 z" fill="#fff6df" stroke="#e3c36b"/><text x="625" y="316" text-anchor="middle" style="font-size:12px;font-weight:700">向量資料庫</text><text x="625" y="333" text-anchor="middle" class="sub">政策、常見問題</text></g>
-      <g id="n_policy" class="node"><polygon points="625,395 663,420 625,445 587,420" fill="#fff" stroke="#c0392b"/><text x="625" y="424" text-anchor="middle" style="font-size:11px">政策檢查</text></g>
+      <text x="235" y="311" text-anchor="middle" class="elabel" id="l_policy_who">planner 自己判斷</text>
+      <g id="n_policy" class="node"><polygon points="235,319 283,351 235,383 187,351" fill="#fff" stroke="#c0392b"/><text x="235" y="355" text-anchor="middle" style="font-size:11px">政策檢查</text></g>
       <g id="n_tools" class="node"><rect x="320" y="465" width="370" height="104" rx="8" fill="#fff" stroke="#888"/><text x="505" y="486" text-anchor="middle" style="font-weight:700">工具（可呼叫的操作）</text>
         <g id="n_shop"><rect x="334" y="496" width="168" height="28" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="418" y="515" text-anchor="middle" class="sub">Shopify：訂單、退貨</text></g>
         <g id="n_stripe"><rect x="508" y="496" width="168" height="28" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="592" y="515" text-anchor="middle" class="sub">Stripe：退款</text></g>
-        <g id="n_3pl"><rect x="334" y="530" width="168" height="28" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="418" y="549" text-anchor="middle" class="sub">物流 3PL：包裹在哪</text></g>
-        <g id="n_crm"><rect x="508" y="530" width="168" height="28" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="592" y="549" text-anchor="middle" class="sub">CRM：客服工單</text></g>
+        <g id="n_3pl"><rect x="334" y="530" width="342" height="28" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="505" y="549" text-anchor="middle" class="sub">物流 3PL：包裹在哪</text></g>
       </g>
-      <g id="n_goal" class="node"><rect x="730" y="55" width="250" height="122" rx="8" fill="#f3f0fa" stroke="#b3a3d9"/><text x="746" y="78" style="font-weight:700">目標</text><text x="746" y="100" class="sub" style="font-size:12px">自動處理 ≥ 70%（其餘轉真人）</text><text x="746" y="120" class="sub" style="font-size:12px">滿意度 &gt; 4.5 / 5</text><text x="746" y="140" class="sub" style="font-size:12px">一半的回覆在 1 秒內（p50）</text><text x="746" y="160" class="sub" style="font-size:12px">95% 的回覆在 2.5 秒內（p95）</text></g>
-      <g id="n_rules" class="node"><rect x="730" y="195" width="250" height="168" rx="8" fill="#f3f0fa" stroke="#b3a3d9"/><text x="746" y="218" style="font-weight:700">規則</text><text x="746" y="240" class="sub" style="font-size:12px">退貨：30 天內、狀況良好（試穿不算）</text><text x="746" y="262" class="sub" style="font-size:12px">退款：未滿 $50 自動退</text><text x="746" y="280" class="sub" style="font-size:12px">　　　$50 以上要經理核准</text><text x="746" y="302" class="sub" style="font-size:12px">換貨：狀況良好，部分品項不行</text><text x="746" y="324" class="sub" style="font-size:12px">轉真人：客人要求、情緒很差、</text><text x="746" y="342" class="sub" style="font-size:12px">　　　　或 agent 沒把握</text></g>
+      <g id="n_crm" class="node"><rect x="20" y="330" width="150" height="56" rx="8" fill="#fff" stroke="#888"/><text x="95" y="353" text-anchor="middle" style="font-weight:700">CRM</text><text x="95" y="372" text-anchor="middle" class="sub">客服工單</text></g>
+      <g id="n_goal" class="node"><rect x="730" y="55" width="250" height="142" rx="8" fill="#f3f0fa" stroke="#b3a3d9"/><text x="746" y="78" style="font-weight:700">目標</text><text x="746" y="100" class="sub" style="font-size:12px">自動處理 ≥ 70%（其餘轉真人）</text><text x="746" y="120" class="sub" style="font-size:12px">滿意度 &gt; 4.5 / 5</text><text x="746" y="140" class="sub" style="font-size:12px">一半的回覆在 1 秒內（p50）</text><text x="746" y="160" class="sub" style="font-size:12px">95% 的回覆在 2.5 秒內（p95）</text><text x="746" y="180" class="sub" style="font-size:12px">整件事處理完也要夠快（另外量）</text></g>
+      <g id="n_rules" class="node" transform="translate(0,22)"><rect x="730" y="195" width="250" height="168" rx="8" fill="#f3f0fa" stroke="#b3a3d9"/><text x="746" y="218" style="font-weight:700">規則</text><text x="746" y="240" class="sub" style="font-size:12px">退貨：30 天內、狀況良好（試穿不算）</text><text x="746" y="262" class="sub" style="font-size:12px">退款：未滿 $50 自動退</text><text x="746" y="280" class="sub" style="font-size:12px">　　　$50 以上要經理核准</text><text x="746" y="302" class="sub" style="font-size:12px">換貨：狀況良好，部分品項不行</text><text x="746" y="324" class="sub" style="font-size:12px">轉真人：客人要求、情緒很差、</text><text x="746" y="342" class="sub" style="font-size:12px">　　　　或 agent 沒把握</text></g>
       <g id="n_obs" class="node"><rect x="20" y="595" width="960" height="34" rx="8" fill="#eef5fc" stroke="#8fb8de"/><text x="500" y="617" text-anchor="middle" style="font-size:13px">Observability：記下每個請求，計算自動化率、滿意度、p50 / p95，對照上面的目標</text></g>
     </svg>
     <div class="panel" id="panel"></div>
@@ -110,14 +114,14 @@ svg{width:100%;height:100%;display:block;border:1px solid #eee;border-radius:8px
   <div class="hint">可以用鍵盤 ← → 切換。點上方的小橫條可以跳到任何一步。</div>
 </div>
 <script>
-const ALL_NODES=["n_user","n_gw","n_rdb","n_router","n_human","n_qa","n_plan","n_pret","n_pexc","n_pwis","n_vdb","n_policy","n_tools","n_shop","n_stripe","n_3pl","n_crm","n_goal","n_rules","n_obs","l_policy_plan"];
-const GROUP={n_tools:["n_shop","n_stripe","n_3pl","n_crm"],n_plan:["n_pret","n_pexc","n_pwis"]};
+const ALL_NODES=["n_user","n_gw","n_rdb","n_router","n_human","n_qa","n_plan","n_pret","n_pexc","n_pwis","n_vdb","n_policy","n_tools","n_shop","n_stripe","n_3pl","n_crm","n_goal","n_rules","n_obs","l_policy_plan","l_policy_who","l_crm"];
+const GROUP={n_tools:["n_shop","n_stripe","n_3pl"],n_plan:["n_pret","n_pexc","n_pwis"]};
 const Q="我想退貨，上週買的鞋子太小，只試穿過一次，訂單 #1234";
 const S=[
  {ph:"a",t:"整張圖",on:"*",e:[],
   p:["這是一家網路商店的 <b>AI 客服系統</b>：客人（真人）在網頁聊天或寄 email，系統自動處理退貨、換貨、查包裹。","藍色的是 agent（由 LLM 負責判斷的元件），黃色的是資料庫，右邊紫色是設計之前要先定好的目標跟規則。","接下來跟著一位客人的退貨請求，從頭跑一次。"]},
  {ph:"a",t:"① 先定目標",on:["n_goal"],e:[],
-  p:["動手畫架構之前，先寫下「做到怎樣算成功」，後面每個設計都是為了這幾個數字。","<b>自動處理 ≥ 70%</b>：從頭到尾沒有真人介入就結案；其餘（最多 30%）轉給真人客服。","回覆時間指客人收到<b>第一句回覆</b>的時間。<b>p50 &lt; 1 秒</b>：把所有回覆時間由短到長排，排在中間那個要在 1 秒內；<b>p95 &lt; 2.5 秒</b>：排在第 95% 的那個要在 2.5 秒內。","為什麼在意速度？客服回得慢，滿意度就掉。"]},
+  p:["動手畫架構之前，先寫下「做到怎樣算成功」，後面每個設計都是為了這幾個數字。","<b>自動處理 ≥ 70%</b>：從頭到尾沒有真人介入就結案；其餘（最多 30%）轉給真人客服。","回覆時間指客人收到<b>第一句回覆</b>的時間。<b>p50 &lt; 1 秒</b>：把所有回覆時間由短到長排，排在中間那個要在 1 秒內；<b>p95 &lt; 2.5 秒</b>：排在第 95% 的那個要在 2.5 秒內。","為什麼在意速度？客服回得慢，滿意度就掉。","只看第一句有漏洞：系統可以馬上回「收到」，再讓客人等 10 分鐘。所以<b>整件事處理完的時間</b>要另外量，例如 95% 的退貨，系統自己花的時間在 30 秒內。等客人回答、等經理核准的時間分開記。"]},
  {ph:"a",t:"② 範圍跟規則",on:["n_rules"],e:[],
   p:["範圍只做三件事：退貨、換貨、查包裹在哪。","規則是照公司現在給真人客服的規定寫的。沒有規則，agent 可能什麼東西、什麼時候都讓人退。","注意最後一條：什麼時候一定要交給真人。"]},
  {ph:"a",t:"③ 資料放哪裡",on:["n_rdb","n_vdb"],e:[],
@@ -127,23 +131,23 @@ const S=[
   p:["客人在網頁聊天輸入：「"+Q+"」","入口有兩個：網頁聊天跟 email。"]},
  {ph:"h",t:"⑤ Gateway：先過門口",on:["n_user","n_gw"],e:["e_user_gw"],
   p:["請求不會直接送進 agent，先經過 gateway（所有請求的入口）：","驗證身分（登入、單一登入）","遮蔽個資（PII，例如信用卡號、電話）","流量限制（同一個人一分鐘最多幾次）","擋掉重複送出的請求"]},
- {ph:"h",t:"⑥ 讀出這位客人的紀錄",on:["n_gw","n_rdb","n_router"],e:["e_gw_rdb","e_rdb_router"],
+ {ph:"h",t:"⑥ 讀出這位客人的紀錄",on:["n_gw","n_rdb"],e:["e_gw_rdb","e_rdb_gw"],
   p:["從關聯式資料庫（一列一筆、欄位固定的表格）讀出這位客人之前的對話、email 內容跟訂單紀錄，一起交給下一步。讀出來的紀錄一樣遮過個資。","對話紀錄、訂單、物流狀態都是格式固定的資料，適合放在表格裡。"],
   box:{t:"讀出的紀錄",l:["客人：王小明","過去對話：2 段（上個月問過運費）","訂單 #1234：運動鞋，$35，6 天前購買"],n:[2]}},
  {ph:"h",t:"⑦ Router agent：這是什麼請求？",on:["n_router"],e:["e_gw_router"],
   p:["Router agent 判斷這個請求的<b>下一站</b>：意圖是退貨、換貨還是查包裹？要不要交給真人？","這次的判斷：<b>退貨</b>，客人語氣正常，請求很單純 → 交給退貨 planner。"],
   box:{t:"Router agent 的輸出",l:["意圖：退貨","情緒：正常","有沒有把握：有 → 交給退貨 planner"],n:[0,2]}},
- {ph:"h",t:"⑧ Q&A agent：先回一句話",on:["n_router","n_qa","n_user"],e:["e_router_qa","e_qa_user"],
-  p:["後面要查政策、呼叫好幾個系統，可能要好幾秒。讓客人乾等，p50 &lt; 1 秒的目標就做不到。","所以請求到了 Router，不用等它判斷完，就同時交給 Q&A agent 先回：「收到，我幫你查一下」，並顯示目前在做什麼。這只解決第一句回覆的速度，整件事處理完還是要好幾秒。要穩定在 1 秒內，第一句可以直接用固定訊息。","客人一直看得到進度，對話感覺是連續的。"]},
+ {ph:"h",t:"⑧ Q&A agent：先回一句話",on:["n_gw","n_qa","n_user"],e:["e_gw_qa","e_qa_user"],
+  p:["後面要查政策、呼叫好幾個系統，可能要好幾秒。讓客人乾等，p50 &lt; 1 秒的目標就做不到。","所以請求通過 gateway 之後，<b>同時</b>交給 Router 跟 Q&A agent。Router 還在判斷，Q&A agent 就先回：「收到，我幫你查一下」，並顯示目前在做什麼。這只解決第一句回覆的速度，整件事處理完還是要好幾秒。要穩定在 1 秒內，第一句可以直接用固定訊息。","客人一直看得到進度，對話感覺是連續的。"]},
  {ph:"h",t:"（另一條路，王小明沒有走）交給真人",on:["n_router","n_human","n_rules"],e:["e_router_human"],
   p:["如果 Router agent 發現：客人要求找真人、情緒很差，或問題太複雜、agent 沒把握，就直接轉給真人客服。","真人客服接手跟客人溝通、處理這個例外。從這裡開始是真人在回覆客人。","這條路就是目標裡那「最多 30% 轉真人」。寧可轉人，也不要讓 agent 硬做，把滿意度拉下來。另外 $50 以上的退款，依規則要經理核准，這也算有真人介入。"]},
  {ph:"h",t:"⑨ 交給退貨 planner",on:["n_router","n_plan","n_pret"],e:["e_router_plan"],
-  p:["每種請求有自己的 planner agent：退貨、換貨、查包裹。Router 決定交給哪一個。","Planner 負責決定這件事要分幾步、每一步呼叫哪個工具（由程式真的去呼叫）。","如果步驟永遠固定（檢查政策 → 建立退貨 → 退款），也可以不用 agent，直接寫成固定流程，系統會更可靠。這裡為了示範 function calling 才用 agent。"]},
- {ph:"h",t:"⑩ 查退貨政策（RAG）",on:["n_pret","n_vdb"],e:["e_plan_vdb"],
+  p:["每種請求有自己的 planner agent：退貨、換貨、查包裹。Router 決定交給哪一個。","Planner 負責決定這件事要分幾步、每一步呼叫哪個工具（由程式真的去呼叫）。","如果步驟永遠固定（檢查政策 → 跟客人確認 → 建立退貨 → 退款），也可以不用 agent，直接寫成固定流程，系統會更可靠。這裡為了示範 function calling 才用 agent。"]},
+ {ph:"h",t:"⑩ 查退貨政策（RAG）",on:["n_pret","n_vdb"],e:["e_plan_vdb","e_vdb_plan"],
   p:["退貨政策是一段段文字，不是表格，所以放在向量資料庫（把每段文字轉成一串代表意思的數字，用意思相近來搜尋）。","程式用「鞋子 退貨」去搜尋，把撈到的政策段落連同客人的請求放進 context（這次送給模型看的全部內容），讓模型根據它判斷。這就是 RAG（先檢索、再讓模型根據檢索結果回答）。","LLM 不知道這家公司的政策，這是公司自己的資料，這裡用 RAG 把相關的政策提供給它。"],
   box:{t:"撈到的政策",l:["退貨：購買 30 天內、商品狀況良好","退款：未滿 $50 自動退款；$50 以上需經理核准"],n:[0,1]}},
- {ph:"h",t:"⑪ 政策檢查",on:["n_vdb","n_policy","n_pret","l_policy_plan"],e:["e_vdb_policy","e_policy_plan"],
-  p:["退貨 planner 拿第 ⑥ 步讀出的訂單資料，跟政策逐條對：","6 天前購買 → 30 天內 ✔","客人說只試穿過一次 → 狀況良好 ✔","$35 → 未滿 $50，可以自動退款 ✔","能不能退貨不符合 → 不呼叫任何工具，把原因交給 Q&A agent 跟客人解釋。能退貨但金額 $50 以上 → 照常建立退貨，退款要等經理核准。這次全部符合 → 繼續。","這些檢查要明確寫在 planner 的 prompt 裡。但 prompt 只是指示，金額上限這種硬規則，要在退款工具的程式裡再擋一次。"]},
+ {ph:"h",t:"⑪ 政策檢查",on:["n_policy","n_pret","l_policy_plan","l_policy_who","n_qa","n_user"],e:["e_plan_policy","e_policy_plan","e_plan_qa","e_qa_user"],
+  p:["向量資料庫只負責<b>找</b>出政策，<b>判斷</b>的是退貨 planner 自己。菱形是它做的一個動作，不是另一個元件。它拿第 ⑥ 步讀出的訂單資料，跟政策逐條對：","6 天前購買 → 30 天內 ✔","客人說只試穿過一次 → 狀況良好 ✔","$35 → 未滿 $50，可以自動退款 ✔","能不能退貨不符合 → 不呼叫任何工具，把原因交給 Q&A agent 跟客人解釋。能退貨但金額 $50 以上 → 客人確認後照常建立退貨，退款要等經理核准。","這次全部符合 → 動手之前，先請 Q&A agent 跟客人<b>複述確認</b>：「要退訂單 #1234 的運動鞋，退款 $35，對嗎？」王小明回「對」，這句話一樣先過 gateway，Router 看到他有一筆退貨在等確認，就交回退貨 planner → 繼續。","這些檢查要明確寫在 planner 的 prompt 裡。但 prompt 只是指示，金額上限這種硬規則，要在退款工具的程式裡再擋一次。<b>權限</b>也一樣由程式管：退貨 planner 只能呼叫退貨跟退款，而且只能動這張訂單。"]},
  {ph:"h",t:"⑫ 呼叫 Shopify：建立退貨",on:["n_pret","n_tools","n_shop"],e:["e_plan_tools"],
   p:["這就是 function calling：事先準備好一份工具清單（每個工具的名稱、用途、參數），模型從裡面挑一個，輸出要用什麼參數呼叫，程式負責真的去呼叫。","呼叫 Shopify 建立退貨，拿到退貨授權編號（RMA）。"],
   box:{t:"Planner 的輸出",l:["呼叫 shopify.create_return(訂單=#1234)"],n:[0]}},
@@ -154,11 +158,12 @@ const S=[
   p:["Planner 做完，把最新狀態交回 Q&A agent。","Planner 不直接跟客人講話。只有 Q&A agent 面對客人，像一家公司對外只有一個窗口，其他人在後面做事。"]},
  {ph:"h",t:"⑮ 回覆客人",on:["n_qa","n_user"],e:["e_qa_user"],
   p:["Q&A agent 回：「已幫你建立退貨（編號 RMA-5521），$35 的退款已送出，會退回原付款方式。」","如果剛剛政策檢查不符合（例如買了 40 天），也是由 Q&A agent 跟客人解釋原因。"]},
- {ph:"h",t:"⑯ 寫回 CRM",on:["n_pret","n_tools","n_crm"],e:["e_plan_tools"],
-  p:["如果商店本來就用 CRM（客戶關係管理系統）管理客服，退貨 planner 最後一步呼叫 CRM，建立或更新一張工單，記下這次退貨。","商店內部的人不用打開聊天紀錄，也知道發生了什麼。"]},
+ {ph:"h",t:"⑯ 寫回 CRM",on:["n_user","n_crm","l_crm"],e:["e_user_crm"],
+  p:["如果商店本來就用 CRM（客戶關係管理系統）管理客服，請求有了結果（退貨退款做完並回覆客人，或轉給真人），程式就<b>自動</b>在 CRM 建立或更新一張工單。","為什麼從「客人（網頁聊天 / Email）」這裡寫回？每個請求都從這裡進出，不會漏。轉給真人的請求沒有經過 planner，如果由 planner 來寫 CRM，那些請求就不會留下紀錄。","商店內部的人不用打開聊天紀錄，也知道發生了什麼。"],
+  box:{t:"CRM 工單",l:["客人：王小明","訂單 #1234：退貨 RMA-5521，已退款 $35","狀態：已結案"],n:[1,2]}},
  {ph:"o",t:"⑰ Observability：有沒有達到目標？",on:["n_obs","n_goal"],e:[],
-  p:["回到第 ① 步定的目標：系統要記下每個請求的結果：每一步花多久、有沒有失敗、為什麼轉真人、客人打幾分，才知道有沒有達標。","自動處理的比例有沒有 ≥ 70%？滿意度有沒有 &gt; 4.5？p50、p95 有沒有在 1 秒、2.5 秒內？","沒達標時，看每一步的紀錄就知道要改哪裡，例如 p95 太慢是哪一步特別慢。"]},
- {ph:"a",t:"全貌",on:"*",e:["e_user_gw","e_gw_rdb","e_gw_router","e_rdb_router","e_router_human","e_router_qa","e_qa_user","e_router_plan","e_plan_vdb","e_vdb_policy","e_policy_plan","e_plan_tools","e_tools_plan","e_plan_qa"],
+  p:["回到第 ① 步定的目標：系統要記下每個請求的結果：每一步花多久、有沒有失敗、為什麼轉真人、客人打幾分，才知道有沒有達標。","自動處理的比例有沒有 ≥ 70%？滿意度有沒有 &gt; 4.5？p50、p95 有沒有在 1 秒、2.5 秒內？整件事處理完夠不夠快？","沒達標時，看每一步的紀錄就知道要改哪裡，例如 p95 太慢是哪一步特別慢。"]},
+ {ph:"a",t:"全貌",on:"*",e:["e_user_gw","e_gw_rdb","e_gw_router","e_rdb_gw","e_router_human","e_gw_qa","e_user_crm","e_qa_user","e_router_plan","e_plan_vdb","e_vdb_plan","e_plan_policy","e_policy_plan","e_plan_tools","e_tools_plan","e_plan_qa"],
   p:["入口：gateway 先驗證、遮個資、限流量。","分工：Router 判斷下一站，planner 決定步驟、提出工具呼叫，Q&A agent 專門對客人說話，搞不定就轉真人。","資料：格式固定的放關聯式資料庫，一段段文字（政策）放向量資料庫用 RAG 撈。","最後用 observability 對照一開始定的目標。"]}
 ];
 const ALL_EDGES=[...document.querySelectorAll(".edge")].map(e=>e.id);
