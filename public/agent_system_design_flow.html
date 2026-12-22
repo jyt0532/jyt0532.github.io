@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-size:15px;line-height:1.7}
 html,body{height:100%}
-.wrap{max-width:1100px;margin:0 auto;padding:10px 12px;height:100vh;display:flex;flex-direction:column}
+.wrap{max-width:1400px;margin:0 auto;padding:10px 12px;height:100vh;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;flex:none}
 .top h1{font-size:18px;margin:0;flex:1;min-width:220px}
 button{font:inherit;border:1px solid #bbb;background:#fff;border-radius:6px;padding:6px 14px;cursor:pointer}
@@ -188,7 +188,7 @@ function go(k){
 const FULL=[0,0,1000,640];let cur=FULL.slice(),anim=0;
 function focusBox(s){
   const svg=$("fig");
-  if(s.on==="*"||svg.clientWidth>=700)return FULL;
+  if(s.on==="*"||Math.min(svg.clientWidth/1000,svg.clientHeight/640)>=.75)return FULL;
   const ids=s.on.concat(s.e);
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   ids.forEach(id=>{const el=$(id);if(!el)return;const b=el.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});

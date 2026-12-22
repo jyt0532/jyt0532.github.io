@@ -10,7 +10,7 @@ excerpt: "本篇文章用網路商店的AI客服當例子 從定目標開始 一
 description: "AI Agent系統設計: 用網路商店的AI客服當例子 跟著一個退貨請求 看gateway, router, planner, RAG, function calling, 轉真人怎麼串起來 附可以一步一步按的互動圖"
 ---
 
-這篇整理自[You Can Learn AI Agent System Design In 19 Min | RAG, Vector Database, Evals, Function Calling](https://www.youtube.com/watch?v=CyLYY_xb5bQ) 部分例子經過改寫
+這篇整理自[You Can Learn AI Agent System Design In 19 Min \| RAG, Vector Database, Evals, Function Calling](https://www.youtube.com/watch?v=CyLYY_xb5bQ) 部分例子經過改寫
 
 ### 前言
 
@@ -31,11 +31,12 @@ description: "AI Agent系統設計: 用網路商店的AI客服當例子 跟著�
 .flow-pin iframe{display:block;width:100%;height:min(460px,52vh);border:1px solid #e5e5e5;border-radius:8px}
 .flow-pin.off{position:static;border-bottom:0}
 .flow-pin .flow-bar{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#999;margin-top:4px}
+@media (min-width:64em) and (min-height:601px){.flow-pin{width:max(100%,min(1300px,calc(100vw - 25.5rem)))}.flow-pin iframe{height:min(660px,58vh)}}
 @media (max-height:600px){.flow-pin{position:static;border-bottom:0}}
 </style>
 <div class="flow-pin" id="flow-pin">
-<iframe src="{{ site.url }}/public/agent_system_design_flow.html" title="AI Agent 客服系統 一步一步跑一次"></iframe>
-<div class="flow-bar"><span>捲動時固定在上方</span><span><a href="{{ site.url }}/public/agent_system_design_flow.html" target="_blank">開新視窗看大圖</a> · <a href="#" id="flow-pin-toggle">取消固定</a></span></div>
+<iframe src="{{ site.url }}/public/agent_system_design_flow.html?v=2" title="AI Agent 客服系統 一步一步跑一次"></iframe>
+<div class="flow-bar"><span>捲動時固定在上方</span><span><a href="{{ site.url }}/public/agent_system_design_flow.html?v=2" target="_blank">開新視窗看大圖</a> · <a href="#" id="flow-pin-toggle">取消固定</a></span></div>
 </div>
 <script>
 (function(){var b=document.getElementById('flow-pin'),t=document.getElementById('flow-pin-toggle');t.onclick=function(e){e.preventDefault();var off=b.classList.toggle('off');t.textContent=off?'固定在上方':'取消固定';};})();
