@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent 系統設計 一步一步跑一次</title>
+<style>
+:root{--ink:#313131;--mute:#9a9a9a;--line:#c9c9c9;--hot:#d9480f;--h-bg:#eef5fc;--h-bd:#8fb8de;--o-bg:#f3f0fa;--o-bd:#b3a3d9;--mem:#fff6df;--mem-bd:#e3c36b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-size:15px;line-height:1.7}
+html,body{height:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 12px;height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;flex:none}
+.top h1{font-size:18px;margin:0;flex:1;min-width:220px}
+button{font:inherit;border:1px solid #bbb;background:#fff;border-radius:6px;padding:6px 14px;cursor:pointer}
+button.primary{background:#268bd2;border-color:#268bd2;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.count{color:var(--mute);font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 8px;flex:none}
+.dots span{width:18px;height:6px;border-radius:3px;background:#e3e3e3;cursor:pointer}
+.dots span.done{background:#9cc6e8}.dots span.cur{background:#268bd2}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.main>*{min-height:0}
+@media(max-width:560px){.main{grid-template-columns:1fr;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}}
+@media(max-width:560px){.top h1{display:none}.top{justify-content:space-between}}
+svg{width:100%;height:100%;display:block;border:1px solid #eee;border-radius:8px;background:#fff}
+.node rect,.node polygon,.node path.shape{transition:all .3s}
+.node text{font-size:13px;fill:var(--ink);transition:opacity .3s}
+.node .sub{font-size:11px;fill:#777}
+.dim{opacity:.22}
+.node.on rect,.node.on polygon,.node.on path.shape{stroke:var(--hot);stroke-width:2.6}
+.edge{fill:none;stroke:var(--line);stroke-width:1.6;transition:all .3s}
+.edge.on{stroke:var(--hot);stroke-width:2.6;stroke-dasharray:7 5;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.elabel{font-size:11px;fill:#888;transition:opacity .3s}
+.panel{border:1px solid #e5e5e5;border-radius:8px;padding:10px 14px;background:#fcfcfc;overflow-y:auto}
+.phase{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin-bottom:4px}
+.phase.h{background:var(--h-bg);color:#1f5f99;border:1px solid var(--h-bd)}
+.phase.o{background:var(--o-bg);color:#5b3fa0;border:1px solid var(--o-bd)}
+.phase.a{background:#f2f2f2;color:#555;border:1px solid #ddd}
+.panel h2{font-size:17px;margin:2px 0 6px}
+.panel p{margin:6px 0}
+.box{background:#fff;border:1px solid #ddd;border-radius:6px;padding:8px 10px;margin-top:10px;font-size:13px;line-height:1.6}
+.box b.t{display:block;color:#666;font-weight:600;margin-bottom:4px;font-size:12px}
+.box .new{background:#fff0e6;border-left:3px solid var(--hot);padding-left:6px;display:block}
+.box div{margin:1px 0}
+.hint{color:var(--mute);font-size:12px;margin-top:6px;flex:none}
+@media(max-height:620px){.hint{display:none}body{font-size:14px}.top h1{font-size:15px}button{padding:4px 10px}.panel h2{font-size:15px}.panel p{margin:4px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>AI Agent 客服系統：一步一步跑一次</h1>
+    <button id="prev">← 上一步</button>
+    <span class="count" id="count"></span>
+    <button id="next" class="primary">下一步 →</button>
+    <button id="reset">從頭</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="main">
+    <svg viewBox="0 0 1000 640" id="fig" aria-label="AI agent 客服系統設計流程圖">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#aaa"/></marker>
+        <marker id="ahot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#d9480f"/></marker>
+      </defs>
+      <!-- edges -->
+      <path id="e_user_gw" class="edge" d="M140,83 L173,83" marker-end="url(#ah)"/>
+      <path id="e_gw_rdb" class="edge" d="M240,111 L240,158" marker-end="url(#ah)"/>
+      <path id="e_gw_router" class="edge" d="M305,83 L338,83" marker-end="url(#ah)"/>
+      <path id="e_rdb_router" class="edge" d="M305,188 C330,180 345,145 368,113" marker-end="url(#ah)"/>
+      <path id="e_router_human" class="edge" d="M490,83 L538,83" marker-end="url(#ah)"/>
+      <path id="e_router_qa" class="edge" d="M415,111 L415,168" marker-end="url(#ah)"/>
+      <path id="e_qa_user" class="edge" d="M340,212 C260,280 90,272 80,113" marker-end="url(#ah)"/>
+      <path id="e_router_plan" class="edge" d="M490,100 C540,150 540,280 512,318" marker-end="url(#ah)"/>
+      <path id="e_plan_vdb" class="edge" d="M512,332 L558,318" marker-end="url(#ah)"/>
+      <path id="e_vdb_policy" class="edge" d="M625,352 L625,393" marker-end="url(#ah)"/>
+      <path id="e_policy_plan" class="edge" d="M588,420 C560,420 535,405 512,394" marker-end="url(#ah)"/>
+      <text id="l_policy_plan" class="elabel" x="520" y="432">符合 / 不符合</text>
+      <path id="e_plan_tools" class="edge" d="M380,412 L380,463" marker-end="url(#ah)"/>
+      <path id="e_tools_plan" class="edge" d="M455,463 L455,414" marker-end="url(#ah)"/>
+      <path id="e_plan_qa" class="edge" d="M470,290 L470,228" marker-end="url(#ah)"/>
+
+      <!-- nodes -->
+      <g id="n_user" class="node"><rect x="20" y="55" width="120" height="56" rx="8" fill="#fff" stroke="#888"/><text x="80" y="78" text-anchor="middle" style="font-weight:700">客人</text><text x="80" y="97" text-anchor="middle" class="sub">網頁聊天 / Email</text></g>
+      <g id="n_gw" class="node"><rect x="175" y="55" width="130" height="56" rx="8" fill="#fff" stroke="#888"/><text x="240" y="78" text-anchor="middle" style="font-weight:700">Gateway</text><text x="240" y="97" text-anchor="middle" class="sub">驗證、PII、流量限制</text></g>
+      <g id="n_rdb" class="node"><path class="shape" d="M175,168 a65,9 0 0 1 130,0 v58 a65,9 0 0 1 -130,0 z" fill="#fff6df" stroke="#e3c36b"/><text x="240" y="196" text-anchor="middle" style="font-size:12px;font-weight:700">關聯式資料庫</text><text x="240" y="213" text-anchor="middle" class="sub">對話、訂單、物流</text></g>
+      <g id="n_router" class="node"><rect x="340" y="55" width="150" height="56" rx="8" fill="#e5f0fa" stroke="#5f97c9"/><text x="415" y="78" text-anchor="middle" style="font-weight:700">Router agent</text><text x="415" y="97" text-anchor="middle" class="sub">判斷客人要做什麼</text></g>
+      <g id="n_human" class="node"><rect x="540" y="55" width="150" height="56" rx="8" fill="#fff" stroke="#c0392b"/><text x="615" y="78" text-anchor="middle" style="font-weight:700">真人客服</text><text x="615" y="97" text-anchor="middle" class="sub">Human in the loop</text></g>
+      <g id="n_qa" class="node"><rect x="340" y="170" width="150" height="56" rx="8" fill="#e5f0fa" stroke="#5f97c9"/><text x="415" y="193" text-anchor="middle" style="font-weight:700">Q&amp;A agent</text><text x="415" y="212" text-anchor="middle" class="sub">負責跟客人對話</text></g>
+      <g id="n_plan" class="node"><rect x="320" y="290" width="192" height="122" rx="8" fill="#fff" stroke="#5f97c9"/><text x="416" y="311" text-anchor="middle" style="font-weight:700">Planner agents</text>
+        <g id="n_pret"><rect x="334" y="320" width="164" height="24" rx="4" fill="#e5f0fa" stroke="#9cc0e0"/><text x="416" y="337" text-anchor="middle" class="sub">退貨 planner</text></g>
+        <g id="n_pexc"><rect x="334" y="348" width="164" height="24" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="416" y="365" text-anchor="middle" class="sub">換貨 planner</text></g>
+        <g id="n_pwis"><rect x="334" y="376" width="164" height="24" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="416" y="393" text-anchor="middle" class="sub">查包裹 planner</text></g>
+      </g>
+      <g id="n_vdb" class="node"><path class="shape" d="M560,288 a65,9 0 0 1 130,0 v56 a65,9 0 0 1 -130,0 z" fill="#fff6df" stroke="#e3c36b"/><text x="625" y="316" text-anchor="middle" style="font-size:12px;font-weight:700">向量資料庫</text><text x="625" y="333" text-anchor="middle" class="sub">政策、常見問題</text></g>
+      <g id="n_policy" class="node"><polygon points="625,395 663,420 625,445 587,420" fill="#fff" stroke="#c0392b"/><text x="625" y="424" text-anchor="middle" style="font-size:11px">政策檢查</text></g>
+      <g id="n_tools" class="node"><rect x="320" y="465" width="370" height="104" rx="8" fill="#fff" stroke="#888"/><text x="505" y="486" text-anchor="middle" style="font-weight:700">工具（可呼叫的操作）</text>
+        <g id="n_shop"><rect x="334" y="496" width="168" height="28" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="418" y="515" text-anchor="middle" class="sub">Shopify：訂單、退貨</text></g>
+        <g id="n_stripe"><rect x="508" y="496" width="168" height="28" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="592" y="515" text-anchor="middle" class="sub">Stripe：退款</text></g>
+        <g id="n_3pl"><rect x="334" y="530" width="168" height="28" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="418" y="549" text-anchor="middle" class="sub">物流 3PL：包裹在哪</text></g>
+        <g id="n_crm"><rect x="508" y="530" width="168" height="28" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="592" y="549" text-anchor="middle" class="sub">CRM：客服工單</text></g>
+      </g>
+      <g id="n_goal" class="node"><rect x="730" y="55" width="250" height="122" rx="8" fill="#f3f0fa" stroke="#b3a3d9"/><text x="746" y="78" style="font-weight:700">目標</text><text x="746" y="100" class="sub" style="font-size:12px">自動處理 ≥ 70%（其餘轉真人）</text><text x="746" y="120" class="sub" style="font-size:12px">滿意度 &gt; 4.5 / 5</text><text x="746" y="140" class="sub" style="font-size:12px">一半的回覆在 1 秒內（p50）</text><text x="746" y="160" class="sub" style="font-size:12px">95% 的回覆在 2.5 秒內（p95）</text></g>
+      <g id="n_rules" class="node"><rect x="730" y="195" width="250" height="168" rx="8" fill="#f3f0fa" stroke="#b3a3d9"/><text x="746" y="218" style="font-weight:700">規則</text><text x="746" y="240" class="sub" style="font-size:12px">退貨：30 天內、狀況良好（試穿不算）</text><text x="746" y="262" class="sub" style="font-size:12px">退款：未滿 $50 自動退</text><text x="746" y="280" class="sub" style="font-size:12px">　　　$50 以上要經理核准</text><text x="746" y="302" class="sub" style="font-size:12px">換貨：狀況良好，部分品項不行</text><text x="746" y="324" class="sub" style="font-size:12px">轉真人：客人要求、情緒很差、</text><text x="746" y="342" class="sub" style="font-size:12px">　　　　或 agent 沒把握</text></g>
+      <g id="n_obs" class="node"><rect x="20" y="595" width="960" height="34" rx="8" fill="#eef5fc" stroke="#8fb8de"/><text x="500" y="617" text-anchor="middle" style="font-size:13px">Observability：記下每個請求，計算自動化率、滿意度、p50 / p95，對照上面的目標</text></g>
+    </svg>
+    <div class="panel" id="panel"></div>
+  </div>
+  <div class="hint">可以用鍵盤 ← → 切換。點上方的小橫條可以跳到任何一步。</div>
+</div>
+<script>
+const ALL_NODES=["n_user","n_gw","n_rdb","n_router","n_human","n_qa","n_plan","n_pret","n_pexc","n_pwis","n_vdb","n_policy","n_tools","n_shop","n_stripe","n_3pl","n_crm","n_goal","n_rules","n_obs","l_policy_plan"];
+const GROUP={n_tools:["n_shop","n_stripe","n_3pl","n_crm"],n_plan:["n_pret","n_pexc","n_pwis"]};
+const Q="我想退貨，上週買的鞋子太小，只試穿過一次，訂單 #1234";
+const S=[
+ {ph:"a",t:"整張圖",on:"*",e:[],
+  p:["這是一家網路商店的 <b>AI 客服系統</b>：客人（真人）在網頁聊天或寄 email，系統自動處理退貨、換貨、查包裹。","藍色的是 agent（由 LLM 負責判斷的元件），黃色的是資料庫，右邊紫色是設計之前要先定好的目標跟規則。","接下來跟著一位客人的退貨請求，從頭跑一次。"]},
+ {ph:"a",t:"① 先定目標",on:["n_goal"],e:[],
+  p:["動手畫架構之前，先寫下「做到怎樣算成功」，後面每個設計都是為了這幾個數字。","<b>自動處理 ≥ 70%</b>：從頭到尾沒有真人介入就結案；其餘（最多 30%）轉給真人客服。","回覆時間指客人收到<b>第一句回覆</b>的時間。<b>p50 &lt; 1 秒</b>：把所有回覆時間由短到長排，排在中間那個要在 1 秒內；<b>p95 &lt; 2.5 秒</b>：排在第 95% 的那個要在 2.5 秒內。","為什麼在意速度？客服回得慢，滿意度就掉。"]},
+ {ph:"a",t:"② 範圍跟規則",on:["n_rules"],e:[],
+  p:["範圍只做三件事：退貨、換貨、查包裹在哪。","規則是照公司現在給真人客服的規定寫的。沒有規則，agent 可能什麼東西、什麼時候都讓人退。","注意最後一條：什麼時候一定要交給真人。"]},
+ {ph:"a",t:"③ 資料放哪裡",on:["n_rdb","n_vdb"],e:[],
+  p:["格式固定的資料（對話紀錄、訂單、物流狀態）放<b>關聯式資料庫</b>：像 Excel，一列一筆，照欄位查，例如「訂單 #1234」。","一段段的文字（退貨政策、常見問題）放<b>向量資料庫</b>：每段文字轉成一串代表意思的數字，用意思相近來找，例如「鞋子 退貨」。","為什麼政策要用意思找？客人的說法千奇百怪（「可以退嗎」「不想要了」），用關鍵字比對會漏。"],
+  box:{t:"這個例子會用到",l:["關聯式資料庫 → 第 ⑥ 步讀出王小明的訂單","向量資料庫 → 第 ⑩ 步查退貨政策"]}},
+ {ph:"h",t:"④ 客人送出請求",on:["n_user"],e:[],
+  p:["客人在網頁聊天輸入：「"+Q+"」","入口有兩個：網頁聊天跟 email。"]},
+ {ph:"h",t:"⑤ Gateway：先過門口",on:["n_user","n_gw"],e:["e_user_gw"],
+  p:["請求不會直接送進 agent，先經過 gateway（所有請求的入口）：","驗證身分（登入、單一登入）","遮蔽個資（PII，例如信用卡號、電話）","流量限制（同一個人一分鐘最多幾次）","擋掉重複送出的請求"]},
+ {ph:"h",t:"⑥ 讀出這位客人的紀錄",on:["n_gw","n_rdb","n_router"],e:["e_gw_rdb","e_rdb_router"],
+  p:["從關聯式資料庫（一列一筆、欄位固定的表格）讀出這位客人之前的對話、email 內容跟訂單紀錄，一起交給下一步。讀出來的紀錄一樣遮過個資。","對話紀錄、訂單、物流狀態都是格式固定的資料，適合放在表格裡。"],
+  box:{t:"讀出的紀錄",l:["客人：王小明","過去對話：2 段（上個月問過運費）","訂單 #1234：運動鞋，$35，6 天前購買"],n:[2]}},
+ {ph:"h",t:"⑦ Router agent：這是什麼請求？",on:["n_router"],e:["e_gw_router"],
+  p:["Router agent 判斷這個請求的<b>下一站</b>：意圖是退貨、換貨還是查包裹？要不要交給真人？","這次的判斷：<b>退貨</b>，客人語氣正常，請求很單純 → 交給退貨 planner。"],
+  box:{t:"Router agent 的輸出",l:["意圖：退貨","情緒：正常","有沒有把握：有 → 交給退貨 planner"],n:[0,2]}},
+ {ph:"h",t:"⑧ Q&A agent：先回一句話",on:["n_router","n_qa","n_user"],e:["e_router_qa","e_qa_user"],
+  p:["後面要查政策、呼叫好幾個系統，可能要好幾秒。讓客人乾等，p50 &lt; 1 秒的目標就做不到。","所以請求到了 Router，不用等它判斷完，就同時交給 Q&A agent 先回：「收到，我幫你查一下」，並顯示目前在做什麼。這只解決第一句回覆的速度，整件事處理完還是要好幾秒。要穩定在 1 秒內，第一句可以直接用固定訊息。","客人一直看得到進度，對話感覺是連續的。"]},
+ {ph:"h",t:"（另一條路，王小明沒有走）交給真人",on:["n_router","n_human","n_rules"],e:["e_router_human"],
+  p:["如果 Router agent 發現：客人要求找真人、情緒很差，或問題太複雜、agent 沒把握，就直接轉給真人客服。","真人客服接手跟客人溝通、處理這個例外。從這裡開始是真人在回覆客人。","這條路就是目標裡那「最多 30% 轉真人」。寧可轉人，也不要讓 agent 硬做，把滿意度拉下來。另外 $50 以上的退款，依規則要經理核准，這也算有真人介入。"]},
+ {ph:"h",t:"⑨ 交給退貨 planner",on:["n_router","n_plan","n_pret"],e:["e_router_plan"],
+  p:["每種請求有自己的 planner agent：退貨、換貨、查包裹。Router 決定交給哪一個。","Planner 負責決定這件事要分幾步、每一步呼叫哪個工具（由程式真的去呼叫）。","如果步驟永遠固定（檢查政策 → 建立退貨 → 退款），也可以不用 agent，直接寫成固定流程，系統會更可靠。這裡為了示範 function calling 才用 agent。"]},
+ {ph:"h",t:"⑩ 查退貨政策（RAG）",on:["n_pret","n_vdb"],e:["e_plan_vdb"],
+  p:["退貨政策是一段段文字，不是表格，所以放在向量資料庫（把每段文字轉成一串代表意思的數字，用意思相近來搜尋）。","程式用「鞋子 退貨」去搜尋，把撈到的政策段落連同客人的請求放進 context（這次送給模型看的全部內容），讓模型根據它判斷。這就是 RAG（先檢索、再讓模型根據檢索結果回答）。","LLM 不知道這家公司的政策，這是公司自己的資料，這裡用 RAG 把相關的政策提供給它。"],
+  box:{t:"撈到的政策",l:["退貨：購買 30 天內、商品狀況良好","退款：未滿 $50 自動退款；$50 以上需經理核准"],n:[0,1]}},
+ {ph:"h",t:"⑪ 政策檢查",on:["n_vdb","n_policy","n_pret","l_policy_plan"],e:["e_vdb_policy","e_policy_plan"],
+  p:["退貨 planner 拿第 ⑥ 步讀出的訂單資料，跟政策逐條對：","6 天前購買 → 30 天內 ✔","客人說只試穿過一次 → 狀況良好 ✔","$35 → 未滿 $50，可以自動退款 ✔","能不能退貨不符合 → 不呼叫任何工具，把原因交給 Q&A agent 跟客人解釋。能退貨但金額 $50 以上 → 照常建立退貨，退款要等經理核准。這次全部符合 → 繼續。","這些檢查要明確寫在 planner 的 prompt 裡。但 prompt 只是指示，金額上限這種硬規則，要在退款工具的程式裡再擋一次。"]},
+ {ph:"h",t:"⑫ 呼叫 Shopify：建立退貨",on:["n_pret","n_tools","n_shop"],e:["e_plan_tools"],
+  p:["這就是 function calling：事先準備好一份工具清單（每個工具的名稱、用途、參數），模型從裡面挑一個，輸出要用什麼參數呼叫，程式負責真的去呼叫。","呼叫 Shopify 建立退貨，拿到退貨授權編號（RMA）。"],
+  box:{t:"Planner 的輸出",l:["呼叫 shopify.create_return(訂單=#1234)"],n:[0]}},
+ {ph:"h",t:"⑬ 呼叫 Stripe：退款",on:["n_tools","n_stripe","n_pret"],e:["e_plan_tools","e_tools_plan"],
+  p:["退貨建立了，接著呼叫 Stripe（金流服務）退款 $35。","Stripe 回傳「退款完成」給 planner。"],
+  box:{t:"工具結果",l:["shopify → 退貨授權編號 RMA-5521","stripe → 退款 $35 完成"],n:[1]}},
+ {ph:"h",t:"⑭ 結果交回 Q&A agent",on:["n_pret","n_qa"],e:["e_plan_qa"],
+  p:["Planner 做完，把最新狀態交回 Q&A agent。","Planner 不直接跟客人講話。只有 Q&A agent 面對客人，像一家公司對外只有一個窗口，其他人在後面做事。"]},
+ {ph:"h",t:"⑮ 回覆客人",on:["n_qa","n_user"],e:["e_qa_user"],
+  p:["Q&A agent 回：「已幫你建立退貨（編號 RMA-5521），$35 的退款已送出，會退回原付款方式。」","如果剛剛政策檢查不符合（例如買了 40 天），也是由 Q&A agent 跟客人解釋原因。"]},
+ {ph:"h",t:"⑯ 寫回 CRM",on:["n_pret","n_tools","n_crm"],e:["e_plan_tools"],
+  p:["如果商店本來就用 CRM（客戶關係管理系統）管理客服，退貨 planner 最後一步呼叫 CRM，建立或更新一張工單，記下這次退貨。","商店內部的人不用打開聊天紀錄，也知道發生了什麼。"]},
+ {ph:"o",t:"⑰ Observability：有沒有達到目標？",on:["n_obs","n_goal"],e:[],
+  p:["回到第 ① 步定的目標：系統要記下每個請求的結果：每一步花多久、有沒有失敗、為什麼轉真人、客人打幾分，才知道有沒有達標。","自動處理的比例有沒有 ≥ 70%？滿意度有沒有 &gt; 4.5？p50、p95 有沒有在 1 秒、2.5 秒內？","沒達標時，看每一步的紀錄就知道要改哪裡，例如 p95 太慢是哪一步特別慢。"]},
+ {ph:"a",t:"全貌",on:"*",e:["e_user_gw","e_gw_rdb","e_gw_router","e_rdb_router","e_router_human","e_router_qa","e_qa_user","e_router_plan","e_plan_vdb","e_vdb_policy","e_policy_plan","e_plan_tools","e_tools_plan","e_plan_qa"],
+  p:["入口：gateway 先驗證、遮個資、限流量。","分工：Router 判斷下一站，planner 決定步驟、提出工具呼叫，Q&A agent 專門對客人說話，搞不定就轉真人。","資料：格式固定的放關聯式資料庫，一段段文字（政策）放向量資料庫用 RAG 撈。","最後用 observability 對照一開始定的目標。"]}
+];
+const ALL_EDGES=[...document.querySelectorAll(".edge")].map(e=>e.id);
+let i=0;
+const $=id=>document.getElementById(id);
+const dots=$("dots");
+S.forEach((_,k)=>{const d=document.createElement("span");d.title=S[k].t;d.onclick=()=>go(k);dots.appendChild(d)});
+function go(k){
+  i=Math.max(0,Math.min(S.length-1,k));const s=S[i];
+  const on=s.on==="*"?ALL_NODES:s.on;
+  ALL_NODES.forEach(id=>{const el=$(id);if(!el)return;
+    const active=on.includes(id)||(GROUP[id]&&on.some(n=>GROUP[id].includes(n)));
+    el.classList.toggle("dim",!active);
+    el.classList.toggle("on",s.on!=="*"&&on.includes(id));
+  });
+  ALL_EDGES.forEach(id=>{const el=$(id);const a=s.e.includes(id);el.classList.toggle("on",a&&s.on!=="*");el.classList.toggle("dim",!a&&s.on!=="*");el.setAttribute("marker-end",a&&s.on!=="*"?"url(#ahot)":"url(#ah)")});
+  const ph={h:["h","一個請求"],o:["o","上線之後"],a:["a","設計之前"]}[s.ph];
+  let h=`<span class="phase ${ph[0]}">${ph[1]}</span><h2>${s.t}</h2>`+s.p.map(x=>`<p>${x}</p>`).join("");
+  if(s.box)h+=`<div class="box"><b class="t">${s.box.t}</b>`+s.box.l.map((x,j)=>`<div class="${(s.box.n||[]).includes(j)?"new":""}">${esc(x)}</div>`).join("")+`</div>`;
+  $("panel").innerHTML=h;$("panel").scrollTop=0;
+  const CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳",NUM=S.filter(x=>CIRC.includes(x.t[0])).length,ci=CIRC.indexOf(s.t[0]);
+  $("count").textContent=ci>=0?(ci+1)+" / "+NUM:(s.on==="*"?"總覽":"另一條路");
+  $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+  [...dots.children].forEach((d,k)=>{d.className=k===i?"cur":k<i?"done":""});
+  zoomTo(focusBox(s));
+}
+const FULL=[0,0,1000,640];let cur=FULL.slice(),anim=0;
+function focusBox(s){
+  const svg=$("fig");
+  if(s.on==="*"||svg.clientWidth>=700)return FULL;
+  const ids=s.on.concat(s.e);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  ids.forEach(id=>{const el=$(id);if(!el)return;const b=el.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
+  if(x0>x1)return FULL;
+  const pad=24;x0-=pad;y0-=pad;x1+=pad;y1+=pad;
+  let w=Math.max(x1-x0,420),h=Math.max(y1-y0,260);
+  const ar=svg.clientWidth/Math.max(svg.clientHeight,1);
+  if(w/h<ar)w=h*ar;else h=w/ar;
+  const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  let vx=cx-w/2,vy=cy-h/2;
+  if(w>=1000){vx=(1000-w)/2}else vx=Math.min(Math.max(vx,0),1000-w);
+  if(h>=640){vy=(640-h)/2}else vy=Math.min(Math.max(vy,0),640-h);
+  return [vx,vy,w,h];
+}
+function zoomTo(t){
+  const svg=$("fig"),from=cur.slice(),t0=performance.now(),D=matchMedia("(prefers-reduced-motion: reduce)").matches?0:450;
+  cancelAnimationFrame(anim);
+  const tick=now=>{const k=D?1:Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+    cur=from.map((v,j)=>v+(t[j]-v)*e);svg.setAttribute("viewBox",cur.join(" "));if(k<1)anim=requestAnimationFrame(tick)};
+  anim=requestAnimationFrame(tick);
+}
+addEventListener("resize",()=>zoomTo(focusBox(S[i])));
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+$("next").onclick=()=>go(i+1);$("prev").onclick=()=>go(i-1);$("reset").onclick=()=>go(0);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
