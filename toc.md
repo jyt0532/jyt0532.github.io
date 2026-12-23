@@ -15,6 +15,8 @@ title: Table of Contents
 
 [CS 329Z: Engineering AI Agents](/toc/cs329z/)
 
+[AI Agent 系統設計](/toc/ai_agent_system_design/)
+
 [Effective java](/toc/effective_java)
 
 [Designing Data-Intensive Applications](/toc/designing_data_intensive-application)

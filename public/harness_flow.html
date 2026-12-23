@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Harness + LLM Ops 一步一步跑</title>
+<style>
+:root{--ink:#313131;--mute:#9a9a9a;--line:#c9c9c9;--hot:#d9480f;--h-bg:#eef5fc;--h-bd:#8fb8de;--o-bg:#f3f0fa;--o-bd:#b3a3d9;--mem:#fff6df;--mem-bd:#e3c36b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-size:15px;line-height:1.7}
+html,body{height:100%}
+.wrap{max-width:1400px;margin:0 auto;padding:10px 12px;height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;flex:none}
+.top h1{font-size:18px;margin:0;flex:1;min-width:220px}
+button{font:inherit;border:1px solid #bbb;background:#fff;border-radius:6px;padding:6px 14px;cursor:pointer}
+button.primary{background:#268bd2;border-color:#268bd2;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.count{color:var(--mute);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 8px;flex:none}
+.dots span{width:18px;height:6px;border-radius:3px;background:#e3e3e3;cursor:pointer}
+.dots span.done{background:#9cc6e8}.dots span.cur{background:#268bd2}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.main>*{min-height:0}
+@media(max-width:560px){.main{grid-template-columns:1fr;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}}
+@media(max-width:560px){.top h1{display:none}.top{justify-content:space-between}}
+svg{width:100%;height:100%;display:block;border:1px solid #eee;border-radius:8px;background:#fff}
+.node rect,.node polygon,.node path.shape{transition:all .3s}
+.node text{font-size:13px;fill:var(--ink);transition:opacity .3s}
+.node .sub{font-size:11px;fill:#777}
+.dim{opacity:.22}
+.node.on rect,.node.on polygon,.node.on path.shape{stroke:var(--hot);stroke-width:2.6}
+.edge{fill:none;stroke:var(--line);stroke-width:1.6;transition:all .3s}
+.edge.on{stroke:var(--hot);stroke-width:2.6;stroke-dasharray:7 5;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.elabel{font-size:11px;fill:#888;transition:opacity .3s}
+.panel{border:1px solid #e5e5e5;border-radius:8px;padding:10px 14px;background:#fcfcfc;overflow-y:auto}
+.phase{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin-bottom:4px}
+.phase.h{background:var(--h-bg);color:#1f5f99;border:1px solid var(--h-bd)}
+.phase.o{background:var(--o-bg);color:#5b3fa0;border:1px solid var(--o-bd)}
+.phase.a{background:#f2f2f2;color:#555;border:1px solid #ddd}
+.panel h2{font-size:17px;margin:2px 0 6px}
+.panel p{margin:6px 0}
+.box{background:#fff;border:1px solid #ddd;border-radius:6px;padding:8px 10px;margin-top:10px;font-size:13px;line-height:1.6}
+.box b.t{display:block;color:#666;font-weight:600;margin-bottom:4px;font-size:12px}
+.box .new{background:#fff0e6;border-left:3px solid var(--hot);padding-left:6px;display:block}
+.box div{margin:1px 0}
+.hint{color:var(--mute);font-size:12px;margin-top:6px;flex:none}
+@media(max-height:620px){.hint{display:none}body{font-size:14px}.top h1{font-size:15px}button{padding:4px 10px}.panel h2{font-size:15px}.panel p{margin:4px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Agent Harness + LLM Ops：一步一步跑一次</h1>
+    <button id="prev">← 上一步</button>
+    <span class="count" id="count"></span>
+    <button id="next" class="primary">下一步 →</button>
+    <button id="reset">從頭</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="main">
+    <svg viewBox="0 0 1000 640" id="fig" aria-label="harness 與 LLM Ops 流程圖">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#aaa"/></marker>
+        <marker id="ahot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#d9480f"/></marker>
+      </defs>
+      <!-- regions -->
+      <g id="regH" class="node">
+        <rect x="150" y="14" width="500" height="612" rx="12" fill="#eef5fc" stroke="#8fb8de" stroke-width="1.4"/>
+        <text x="166" y="38" style="font-weight:700;font-size:15px;fill:#1f5f99">Harness（包住模型的那層程式）</text>
+      </g>
+      <g id="regO" class="node">
+        <rect x="670" y="14" width="318" height="612" rx="12" fill="#f3f0fa" stroke="#b3a3d9" stroke-width="1.4"/>
+        <text x="686" y="38" style="font-weight:700;font-size:15px;fill:#5b3fa0">LLM Ops（檢查、修好、再上線）</text>
+      </g>
+
+      <g id="regL"><rect x="196" y="46" width="446" height="342" rx="10" fill="none" stroke="#2b8a5a" stroke-width="1.8" stroke-dasharray="7 4"/><text x="630" y="68" text-anchor="end" style="font-weight:700;font-size:13px;fill:#2b8a5a">Loop（一輪一輪跑）</text></g>
+
+      <!-- edges -->
+      <path id="e_user_wm" class="edge" d="M130,86 L208,86" marker-end="url(#ah)"/>
+      <path id="e_mem_wm" class="edge" d="M185,490 V136 H208" marker-end="url(#ah)"/>
+      <path id="e_wm_llm" class="edge" d="M300,152 L300,210" marker-end="url(#ah)"/>
+      <path id="e_llm_tool" class="edge" d="M390,238 L470,238" marker-end="url(#ah)"/>
+      <path id="e_tool_wm" class="edge" d="M550,176 C550,110 470,80 394,80" marker-end="url(#ah)"/>
+      <path id="e_llm_gr" class="edge" d="M300,266 L300,302" marker-end="url(#ah)"/>
+      <path id="e_tool_gr" class="edge" d="M550,300 C550,372 430,376 338,361" marker-end="url(#ah)"/>
+      <text id="l_tool_gr" class="elabel" x="470" y="376">檢查結果</text>
+      <path id="e_gr_loop" class="edge" d="M368,340 C440,340 440,150 394,136" marker-end="url(#ah)"/>
+      <text id="l_gr_loop" class="elabel" x="404" y="330">還沒完成</text>
+      <path id="e_gr_reply" class="edge" d="M300,378 L300,410" marker-end="url(#ah)"/>
+      <text id="l_gr_reply" class="elabel" x="306" y="403">完成了</text>
+      <path id="e_reply_user" class="edge" d="M210,432 H75 V118" marker-end="url(#ah)"/>
+      <path id="e_reply_epi" class="edge" d="M380,454 C420,492 540,476 556,500" marker-end="url(#ah)"/>
+      <path id="e_epi_sum" class="edge" d="M600,502 C612,470 600,440 572,432" marker-end="url(#ah)"/>
+      <path id="e_sum_sem" class="edge" d="M430,440 C385,450 360,476 352,500" marker-end="url(#ah)"/>
+      <path id="e_h_trace" class="edge" d="M650,96 L690,96" marker-end="url(#ah)"/>
+      <path id="e_trace_eval" class="edge" d="M829,122 L829,170" marker-end="url(#ah)"/>
+      <path id="e_eval_diag" class="edge" d="M829,222 L829,268" marker-end="url(#ah)"/>
+      <path id="e_diag_gate" class="edge" d="M829,320 L829,352" marker-end="url(#ah)"/>
+      <path id="e_gate_ship" class="edge" d="M780,398 L750,460" marker-end="url(#ah)"/>
+      <path id="e_gate_fix" class="edge" d="M878,398 L908,460" marker-end="url(#ah)"/>
+      <path id="e_ship_h" class="edge" d="M690,490 H654" marker-end="url(#ah)"/>
+      <path id="e_fix_rerun" class="edge" d="M968,490 C996,400 996,130 970,100" marker-end="url(#ah)"/>
+      <text id="l_diag_gate" class="elabel" x="838" y="341">先改，再重跑 eval</text>
+      <text id="l_gate_ship" class="elabel" x="728" y="436">過了</text>
+      <text id="l_gate_fix" class="elabel" x="850" y="442">沒過</text>
+      <text id="l_fix_rerun" class="elabel" x="934" y="450">重跑</text>
+
+      <!-- nodes -->
+      <g id="n_user" class="node"><rect x="20" y="66" width="110" height="50" rx="8" fill="#fff" stroke="#888"/><text x="75" y="88" text-anchor="middle">老闆</text><text x="75" y="105" text-anchor="middle" class="sub">真人，提出問題</text></g>
+      <g id="n_wm" class="node"><rect x="210" y="56" width="182" height="96" rx="8" fill="#fff" stroke="#5f97c9"/><text x="301" y="78" text-anchor="middle" style="font-weight:700">Working memory</text><text x="301" y="96" text-anchor="middle" class="sub">這次送給模型的全部內容</text><text x="301" y="116" text-anchor="middle" class="sub">system prompt + 對話紀錄</text><text x="301" y="132" text-anchor="middle" class="sub">+ 問題 + 撈到的記憶 + 工具結果</text></g>
+      <g id="n_llm" class="node"><rect x="210" y="210" width="180" height="56" rx="8" fill="#e5f0fa" stroke="#5f97c9"/><text x="300" y="234" text-anchor="middle" style="font-weight:700">LLM（模型）</text><text x="300" y="252" text-anchor="middle" class="sub">決定：呼叫工具 或 回答</text></g>
+      <g id="n_tools" class="node"><rect x="470" y="176" width="160" height="124" rx="8" fill="#fff" stroke="#888"/><text x="550" y="198" text-anchor="middle" style="font-weight:700">工具</text>
+        <g id="n_crm"><rect x="484" y="208" width="132" height="24" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="550" y="225" text-anchor="middle" class="sub">CRM（客戶資料）</text></g>
+        <g id="n_pay"><rect x="484" y="238" width="132" height="24" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="550" y="255" text-anchor="middle" class="sub">金流（退款）</text></g>
+        <g id="n_cal"><rect x="484" y="268" width="132" height="24" rx="4" fill="#f7f7f7" stroke="#bbb"/><text x="550" y="285" text-anchor="middle" class="sub">行事曆（寄邀請）</text></g>
+      </g>
+      <g id="n_gr" class="node"><polygon points="300,302 368,340 300,378 232,340" fill="#fff" stroke="#c0392b"/><text x="300" y="337" text-anchor="middle" style="font-size:12px">End-loop</text><text x="300" y="352" text-anchor="middle" style="font-size:12px">guardrail</text></g>
+      <g id="n_reply" class="node"><rect x="210" y="410" width="180" height="44" rx="8" fill="#fff" stroke="#888"/><text x="300" y="437" text-anchor="middle" style="font-weight:700">回覆</text></g>
+      <g id="n_sum" class="node"><rect x="430" y="410" width="142" height="50" rx="8" fill="#fff" stroke="#888"/><text x="501" y="431" text-anchor="middle" style="font-weight:700">Summarizer agent</text><text x="501" y="449" text-anchor="middle" class="sub">每 2,000 段對話跑一次</text></g>
+      <g id="n_memg" class="node"><rect x="160" y="490" width="470" height="114" rx="10" fill="#fffbf0" stroke="#ecd9a6" stroke-dasharray="4 3"/></g>
+      <text id="l_ship" class="elabel" x="690" y="542">← 新版 prompt / 設定回到 harness</text>
+      <g id="n_proc" class="node"><path class="shape" d="M176,512 a45,8 0 0 1 90,0 v58 a45,8 0 0 1 -90,0 z" fill="#fff6df" stroke="#e3c36b"/><text x="221" y="542" text-anchor="middle" style="font-size:12px;font-weight:700">Procedural</text><text x="221" y="558" text-anchor="middle" class="sub">怎麼做事</text><text x="221" y="572" text-anchor="middle" class="sub">skill 檔</text></g>
+      <g id="n_sem" class="node"><path class="shape" d="M310,512 a45,8 0 0 1 90,0 v58 a45,8 0 0 1 -90,0 z" fill="#fff6df" stroke="#e3c36b"/><text x="355" y="542" text-anchor="middle" style="font-size:12px;font-weight:700">Semantic</text><text x="355" y="558" text-anchor="middle" class="sub">長期事實</text><text x="355" y="572" text-anchor="middle" class="sub">用 RAG 撈</text></g>
+      <g id="n_epi" class="node"><path class="shape" d="M520,512 a45,8 0 0 1 90,0 v58 a45,8 0 0 1 -90,0 z" fill="#fff6df" stroke="#e3c36b"/><text x="565" y="542" text-anchor="middle" style="font-size:12px;font-weight:700">Episodic</text><text x="565" y="558" text-anchor="middle" class="sub">發生過什麼</text><text x="565" y="572" text-anchor="middle" class="sub">SQL + 語意搜尋</text></g>
+      <text id="l_mem" class="elabel" x="452" y="592" style="font-size:12px;fill:#9a7a1e">長期記憶（存在檔案或資料庫）</text>
+
+      <g id="n_trace" class="node"><rect x="690" y="70" width="278" height="52" rx="8" fill="#fff" stroke="#8f7cc4"/><text x="829" y="92" text-anchor="middle" style="font-weight:700">1. Trace</text><text x="829" y="110" text-anchor="middle" class="sub">把一次 run 的每個事件記成一棵樹</text></g>
+      <g id="n_eval" class="node"><rect x="690" y="170" width="278" height="52" rx="8" fill="#fff" stroke="#8f7cc4"/><text x="829" y="192" text-anchor="middle" style="font-weight:700">2. Eval + Observe</text><text x="829" y="210" text-anchor="middle" class="sub">做得好嗎？健康嗎？</text></g>
+      <g id="n_diag" class="node"><rect x="690" y="268" width="278" height="52" rx="8" fill="#fff" stroke="#8f7cc4"/><text x="829" y="290" text-anchor="middle" style="font-weight:700">3. Diagnose</text><text x="829" y="308" text-anchor="middle" class="sub">哪裡壞了？為什麼？</text></g>
+      <g id="n_gate" class="node"><polygon points="829,352 900,375 829,398 758,375" fill="#fff" stroke="#8f7cc4"/><text x="829" y="380" text-anchor="middle" style="font-size:12px">4. Gate</text></g>
+      <g id="n_ship" class="node"><rect x="690" y="460" width="130" height="60" rx="8" fill="#fff" stroke="#8f7cc4"/><text x="755" y="484" text-anchor="middle" style="font-weight:700">Release 上線</text><text x="755" y="502" text-anchor="middle" class="sub">新 prompt、設定、工具</text></g>
+      <g id="n_fix" class="node"><rect x="838" y="460" width="130" height="60" rx="8" fill="#fff" stroke="#8f7cc4"/><text x="903" y="484" text-anchor="middle" style="font-weight:700">繼續修</text><text x="903" y="502" text-anchor="middle" class="sub">修好後重跑</text></g>
+    </svg>
+    <div class="panel" id="panel"></div>
+  </div>
+  <div class="hint">可以用鍵盤 ← → 切換。點上方的小橫條可以跳到任何一步。</div>
+</div>
+<script>
+const ALL_NODES=["regH","regO","n_user","n_wm","n_llm","n_tools","n_crm","n_pay","n_cal","n_gr","n_reply","n_sum","n_proc","n_sem","n_epi","n_memg","n_trace","n_eval","n_diag","n_gate","n_ship","n_fix","l_mem","l_ship"];
+const Q="找出最近兩個月要求退款的客訴，還沒退款的幫我處理";
+const WM0=["[system prompt] 你是網路商店的營運助理…","[對話紀錄] （這個對話剛開始，空的）","[問題] "+Q];
+const S=[
+ {ph:"a",t:"整張圖",on:"*",e:[],
+  p:["<b>商店agent</b> = 中間的 LLM（模型）+ 包在外面的程式。","左邊藍色是 <b>harness</b>：模型外面那層程式，負責組 context、管記憶、跑工具、決定何時停。裡面的綠色虛線框是 <b>loop</b>：模型一輪一輪呼叫工具，直到 guardrail 說可以停。","右邊紫色是 <b>LLM Ops</b>：每次執行都記下來、打分數、找問題、修好再上線。","接下來用一個例子從頭跑一次：網路商店的<b>老闆</b>（真人）請商店agent處理<b>客人</b>（真人）留下的退款客訴。"]},
+ {ph:"h",t:"① 老闆送出問題",on:["n_user","n_wm"],e:["e_user_wm"],
+  p:["老闆輸入：「"+Q+"」","這個問題會被放進 working memory。working memory 就是 <b>這一次</b> 要送給模型看的全部內容（也叫 context）。最簡單的時候只有三樣東西，後面會一直往裡面加。"],
+  box:{t:"Working memory",l:WM0,n:[2]}},
+ {ph:"h",t:"② 光靠問題本身不夠",on:["n_wm","n_llm"],e:[],
+  p:["如果直接把這三行送給模型：模型有大量的一般知識，但它<b>不知道</b>這家店的退款政策、不知道該怎麼處理退款、也不知道哪些客人抱怨過。","如果系統沒有另外把對話存起來，下次再問又是從零開始。","所以 harness 要從<b>長期記憶</b>撈東西進來。"],
+  box:{t:"Working memory（還缺很多）",l:WM0}},
+ {ph:"h",t:"③ 從三種長期記憶補 context",on:["n_memg","n_proc","n_sem","n_epi","n_wm","l_mem"],e:["e_mem_wm"],
+  p:["<b>Procedural</b>（怎麼做事）：讀 skill 檔，例如「退款 SOP」（標準作業步驟）。","<b>Episodic</b>（發生過什麼）：先用 SQL 篩「最近兩個月」，再用語意搜尋（比較意思有多像）只留下「要求退款」的客訴，不是把 2,000 段全塞進來。","<b>Semantic</b>（長期事實）：用 RAG 撈，也就是用語意搜尋找出相關的事實放進來，例如退款政策。"],
+  box:{t:"Working memory",l:[...WM0,"[skill] 退款 SOP：查訂單 → 確認在期限內 → 退款 → 通知客人","[過去對話] 20 段要求退款的客訴，各附訂單編號","[事實] 退款政策：購買 30 天內可全額退款"],n:[3,4,5]}},
+ {ph:"h",t:"④ 動手之前：確認結束條件",on:["n_llm","n_user","n_wm"],e:["e_wm_llm","e_user_wm"],
+  p:["「處理」有兩種解讀：直接退款？還是列名單給老闆自己跟進？兩種的結束條件完全不同。","所以 agent 先問老闆。老闆回：「直接退款，然後寄回訪邀請」。","老闆的回答放進 working memory，繼續做。中途問使用者，還是算同一次 agent run。"],
+  box:{t:"這次的結束條件（之後 guardrail 拿來對）",l:["還沒退款的都退款成功","這些客人都收到回訪邀請"],n:[0,1]}},
+ {ph:"h",t:"⑤ 第一輪：模型決定查 CRM",on:["n_wm","n_llm","n_tools","n_crm"],e:["e_wm_llm","e_llm_tool"],
+  p:["光看客訴對話，不知道誰已經退款了，要查 CRM（客戶關係管理系統，記每個客人的訂單跟狀態）。","模型自己不會執行任何東西，它只輸出「我要呼叫 CRM，參數是…」，真正去呼叫的是 harness。"],
+  box:{t:"模型的輸出",l:["呼叫工具 crm.lookup(20 個訂單編號)"],n:[0]}},
+ {ph:"h",t:"⑥ 工具結果放回去，guardrail：還沒完成",on:["n_crm","n_wm","n_gr"],e:["e_tool_wm","e_tool_gr","e_gr_loop"],
+  p:["CRM 回傳：12 筆已經退款，8 筆還沒，這 8 筆都在購買 30 天內，符合退款政策。harness 把結果<b>接在 working memory 後面</b>。","End-loop guardrail 拿第 ④ 步的結束條件來對：一條都還沒達成 → 再跑一輪。","guardrail 看的是工具回傳的結果，不是模型自己說「我做完了」。例如 harness 記一張清單：8 個訂單，每個有「退款」「邀請」兩格，工具回傳成功就勾一格，16 格全勾才算完成。"],
+  box:{t:"Working memory（新增的部分）",l:["…前面的內容…","[工具結果] 12 筆已退，8 筆未退（都在 30 天內），名單附上"],n:[1]}},
+ {ph:"h",t:"⑦ 第二輪：退款",on:["n_wm","n_llm","n_pay"],e:["e_wm_llm","e_llm_tool","e_tool_wm"],
+  p:["模型呼叫金流工具，對 8 筆還沒退的訂單退款。","結果再接回 working memory。guardrail 檢查：退款完成 ✔，邀請還沒寄 → 再跑一輪。"],
+  box:{t:"Working memory（新增的部分）",l:["[工具呼叫] payment.refund(8 筆訂單)","[工具結果] 8 筆退款成功"],n:[0,1]}},
+ {ph:"h",t:"⑧ 第三輪：寄回訪邀請",on:["n_wm","n_llm","n_cal"],e:["e_wm_llm","e_llm_tool","e_tool_wm"],
+  p:["模型這一輪要求呼叫行事曆工具 8 次，一次寄一位，harness 一個接一個執行。（記住這件事，第 ⑮ 步會用到）","每一輪都是同一個動作：組 context → 模型決定（一次決定可以要求呼叫一個或好幾個工具）→ 執行工具 → 結果放回去。這就是綠色虛線框裡的 loop。"],
+  box:{t:"Working memory（新增的部分）",l:["[工具呼叫] calendar.invite(客人1) … calendar.invite(客人8)，共 8 次","[工具結果] 8 封邀請已寄出"],n:[0,1]}},
+ {ph:"h",t:"⑨ Guardrail：結束條件達成",on:["n_cal","n_llm","n_gr","n_reply"],e:["e_tool_gr","e_llm_gr","e_gr_reply"],
+  p:["檢查第 ④ 步定下的兩個條件：8 筆退款成功 ✔，8 封邀請寄出 ✔。","條件都達成 → 停止 loop，去產生回覆。模型自己覺得可以回答時，也一樣要先過這一關。","guardrail 也要有上限，例如最多跑 10 輪，或同一個工具連續失敗 3 次就停下來回報老闆，不然 loop 可能跑不完。"]},
+ {ph:"h",t:"⑩ 回覆老闆",on:["n_reply","n_user"],e:["e_reply_user"],
+  p:["回覆：「最近兩個月 20 筆退款客訴中，12 筆之前已退款；剩下 8 筆已退款完成，並已寄出 8 封回訪邀請。」","從老闆送出問題到收到回覆，叫做<b>一次 agent run</b>，中間呼叫幾次工具、問老闆幾次都算同一次。","working memory 是<b>臨時的</b>，這次 run 結束就丟掉。想留下來的東西要另外存，就是下一步。"]},
+ {ph:"h",t:"⑪ 寫進 episodic memory",on:["n_reply","n_epi"],e:["e_reply_epi"],
+  p:["這次 run 的對話帶著時間戳記，原封不動接到 episodic memory 的最後面。","存法很簡單：每件事都記，越積越長。下次有人問「上次退款處理了哪些人」，就撈得到。"]},
+ {ph:"h",t:"⑫ 定期整理成 semantic memory",on:["n_epi","n_sum","n_sem"],e:["e_epi_sum","e_sum_sem"],
+  p:["episodic 越來越長，每次都翻原始對話又慢又貴。所以每累積 2,000 段對話，就交給 summarizer agent（另一個模型，可以用比較便宜的）讀一次。","它把重複出現的內容提煉成事實，寫進 semantic memory，例如「退款客訴最常見的原因是尺寸不合」。","為什麼不是每段對話都整理？客人有一百萬個時，每段都跑一次模型太貴，所以設一道門檻。"]},
+ {ph:"o",t:"⑬ Trace：記下這次 run 的每個事件",on:["regH","n_trace"],e:["e_h_trace"],
+  p:["harness 跑完了，但我們<b>不知道它做得好不好</b>。LLM Ops 的第一步是蒐集資料。","trace 在執行的過程中就一邊記，記成一棵事件樹。實際上會用現成工具來記（例如 Langfuse）。"],
+  box:{t:"這次 run 的 trace",l:["run：「"+Q+"」 總共 14 秒，18,200 tokens","├ 撈記憶：skill 1 份、過去對話 20 段、事實 1 筆","├ 第 1 輪 crm.lookup → 12 已退 / 8 未退（1.2 秒）","├ 第 2 輪 payment.refund → 8 筆成功（2.1 秒）","├ 第 3 輪 calendar.invite × 8 次（一次一位，一個接一個，共 9.0 秒）","└ 回覆"]}},
+ {ph:"o",t:"⑭ Eval + Observe：做得好嗎？健康嗎？",on:["n_trace","n_eval"],e:["e_trace_eval"],
+  p:["拿 trace 回答兩個問題：","<b>做得好嗎</b>：邀請真的寄出了嗎？回覆的數字對嗎？能用程式檢查的就用程式，而且要去外部系統對一次，不能只信工具說「成功」。沒辦法用程式檢查的（例如語氣），可以用另一個模型當裁判打分數（LLM-as-a-judge）。","<b>健康嗎</b>（也叫 observe）：花了幾秒？用了多少 tokens（模型處理文字的單位，也是計費單位）？"],
+  box:{t:"這次的結果",l:["退款 8/8 ✔","邀請 8/8 ✔","延遲 14 秒 ✘（目標：5 秒內）"],n:[2]}},
+ {ph:"o",t:"⑮ Diagnose：哪裡壞了？",on:["n_eval","n_diag"],e:["e_eval_diag"],
+  p:["結果正確但太慢。順著 trace 看是哪一步慢：行事曆那一步花了 9 秒。","再往下看：第 3 輪模型要求呼叫 8 次，一次只寄一位，8 次一個接一個跑。但行事曆工具其實支援一次寄給多位。","推測原因：system prompt 沒告訴模型可以一次寄多位。這只是推測，要改完重跑才知道對不對。"]},
+ {ph:"o",t:"⑯ Gate：改過之後，eval 過了嗎？",on:["n_diag","n_gate","n_ship","n_fix"],e:["e_diag_gate","e_gate_ship","e_gate_fix","e_fix_rerun"],
+  p:["找到原因後先改。小修是改 system prompt、模型設定、撈記憶的參數；工具本身有 bug 的話，改 prompt 救不了，要修程式。","改完在測試環境（假的金流跟行事曆，不會真的退錢寄信）拿同一批問題重跑 eval，Gate 只看結果：","<b>過了</b> → 上線。<b>沒過</b> → 回去繼續修，重跑、重新 trace、重新 eval，直到通過。","這次是小修：system prompt 加一句「寄給多位客人時一次送出」。重跑同一個問題：結果一樣正確，3.8 秒，過了。"]},
+ {ph:"o",t:"⑰ Release：新版回到 harness",on:["n_ship","n_wm","l_ship"],e:["e_ship_h"],
+  p:["新的 system prompt 送回 harness，下一次 run 就用新版。","這樣兩個 loop 就接起來了：<b>agent loop</b> 負責把一個任務做完，<b>LLM Ops loop</b> 持續收集 trace、定期評估，讓整個系統越來越好。"],
+  box:{t:"Working memory（下一次 run）",l:["[system prompt] 你是網路商店的營運助理… 寄給多位客人時一次送出","…"],n:[0]}},
+ {ph:"a",t:"全貌",on:"*",e:[],
+  p:["<b>Harness</b>：組 context、管三種記憶、跑工具、guardrail 決定何時停。","<b>Loop engineering</b>：設計 loop 怎麼跑，最關鍵的是什麼時候該停。","<b>LLM Ops / Eval</b>：trace → eval → diagnose → gate → 上線，讓系統越跑越好。"]}
+];
+const ALL_EDGES=[...document.querySelectorAll(".edge")].map(e=>e.id);
+let i=0;
+const $=id=>document.getElementById(id);
+const dots=$("dots");
+S.forEach((_,k)=>{const d=document.createElement("span");d.title=S[k].t;d.onclick=()=>go(k);dots.appendChild(d)});
+function go(k){
+  i=Math.max(0,Math.min(S.length-1,k));const s=S[i];
+  const on=s.on==="*"?ALL_NODES:s.on;
+  ALL_NODES.forEach(id=>{const el=$(id);if(!el)return;
+    const isReg=id==="regH"||id==="regO";
+    const active=on.includes(id)||(isReg&&s.on!=="*"&&on.some(n=>inReg(n)===id))||(id==="n_tools"&&on.some(n=>["n_crm","n_pay","n_cal"].includes(n)));
+    el.classList.toggle("dim",!active&&!isReg);
+    el.classList.toggle("on",s.on!=="*"&&on.includes(id)&&!isReg);
+  });
+  ALL_EDGES.forEach(id=>{const el=$(id);const a=s.e.includes(id);el.classList.toggle("on",a&&s.on!=="*");el.classList.toggle("dim",!a&&s.on!=="*");el.setAttribute("marker-end",a&&s.on!=="*"?"url(#ahot)":"url(#ah)")});
+  ["l_gr_loop","l_gr_reply","l_fix_rerun","l_gate_ship","l_gate_fix","l_diag_gate","l_tool_gr"].forEach(id=>{$(id).classList.toggle("dim",s.on!=="*"&&!s.e.some(e=>e.slice(2)===id.slice(2)))});
+  const ph={h:["h","Harness"],o:["o","LLM Ops"],a:["a","總覽"]}[s.ph];
+  let h=`<span class="phase ${ph[0]}">${ph[1]}</span><h2>${s.t}</h2>`+s.p.map(x=>`<p>${x}</p>`).join("");
+  if(s.box)h+=`<div class="box"><b class="t">${s.box.t}</b>`+s.box.l.map((x,j)=>`<div class="${(s.box.n||[]).includes(j)?"new":""}">${esc(x)}</div>`).join("")+`</div>`;
+  $("panel").innerHTML=h;$("panel").scrollTop=0;
+  const CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳",NUM=S.filter(x=>CIRC.includes(x.t[0])).length,ci=CIRC.indexOf(s.t[0]);
+  $("count").textContent=ci>=0?(ci+1)+" / "+NUM:"總覽";
+  $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+  [...dots.children].forEach((d,k)=>{d.className=k===i?"cur":k<i?"done":""});
+  zoomTo(focusBox(s));
+}
+const FULL=[0,0,1000,640];let cur=FULL.slice(),anim=0;
+function focusBox(s){
+  const svg=$("fig");
+  if(s.on==="*"||Math.min(svg.clientWidth/1000,svg.clientHeight/640)>=.75)return FULL;
+  const ids=s.on.filter(n=>n!=="regH"&&n!=="regO").concat(s.e);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  ids.forEach(id=>{const el=$(id);if(!el)return;const b=el.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
+  if(x0>x1)return FULL;
+  const pad=24;x0-=pad;y0-=pad;x1+=pad;y1+=pad;
+  let w=Math.max(x1-x0,420),h=Math.max(y1-y0,260);
+  const ar=svg.clientWidth/Math.max(svg.clientHeight,1);
+  if(w/h<ar)w=h*ar;else h=w/ar;
+  const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  let vx=cx-w/2,vy=cy-h/2;
+  if(w>=1000){vx=(1000-w)/2}else vx=Math.min(Math.max(vx,0),1000-w);
+  if(h>=640){vy=(640-h)/2}else vy=Math.min(Math.max(vy,0),640-h);
+  return [vx,vy,w,h];
+}
+function zoomTo(t){
+  const svg=$("fig"),from=cur.slice(),t0=performance.now(),D=matchMedia("(prefers-reduced-motion: reduce)").matches?0:450;
+  cancelAnimationFrame(anim);
+  const tick=now=>{const k=D?1:Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+    cur=from.map((v,j)=>v+(t[j]-v)*e);svg.setAttribute("viewBox",cur.join(" "));if(k<1)anim=requestAnimationFrame(tick)};
+  anim=requestAnimationFrame(tick);
+}
+addEventListener("resize",()=>zoomTo(focusBox(S[i])));
+function inReg(n){return ["n_trace","n_eval","n_diag","n_gate","n_ship","n_fix"].includes(n)?"regO":"regH"}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+$("next").onclick=()=>go(i+1);$("prev").onclick=()=>go(i-1);$("reset").onclick=()=>go(0);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
