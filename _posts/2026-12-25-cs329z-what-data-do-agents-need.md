@@ -1,18 +1,18 @@
 ---
 layout: post
-title: "CS329Z 筆記 L10 - What Data Do Agents Need?: 訓練agent的資料"
+title: "CS329Z 筆記 L11 - What Data Do Agents Need?: 訓練agent的資料"
 comments: True 
 subtitle: "讀完教科書 不代表會做實驗"
 tags: cs329z
 author: jyt0532
 date: 2026-12-25 22:00:00 -0800
 excerpt: "本篇文章介紹訓練agent需要哪兩種資料(trajectory跟environment), 五種收集資料的方法, 以及資料不小心教壞模型的三種情況"
-description: "Stanford CS329Z第十堂課筆記: 訓練agent需要哪兩種資料(trajectory, environment) 怎麼收集幾萬筆 以及資料怎麼不小心教壞模型"
+description: "Stanford CS329Z第十一堂課筆記: 訓練agent需要哪兩種資料(trajectory, environment) 怎麼收集幾萬筆 以及資料怎麼不小心教壞模型"
 ---
 
 <style>.post h4{font-size:1.1rem;margin:2rem 0 .8rem;padding-left:.6rem;border-left:3px solid #268bd2}.post h5{font-size:1rem;margin:1.6rem 0 .6rem;padding-left:.6rem;border-left:3px solid #ccc}</style>
 
-這是Stanford CS329Z(Engineering AI Agents)的第十堂課: What Data Do Agents Need?
+這是Stanford CS329Z(Engineering AI Agents)的第十一堂課: What Data Do Agents Need?
 
 每一堂課的筆記都整理在[CS329Z 筆記目錄](/toc/cs329z/)
 
